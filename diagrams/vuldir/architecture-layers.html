@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+  <svg viewBox="0 0 1040 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rendering Architecture" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+    <defs>
+      <pattern id="ht1" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="#dcd6c8"/>
+        <circle cx="2.5" cy="2.5" r="1.25" fill="#161616"/>
+      </pattern>
+      <pattern id="htIris1" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="#312e81"/>
+        <circle cx="2.5" cy="2.5" r="1.15" fill="#111111"/>
+      </pattern>
+      <marker id="arr1" viewBox="0 0 9 7" refX="8" refY="3.5" markerWidth="8" markerHeight="6.5" orient="auto">
+        <path d="M0 0L9 3.5L0 7z" fill="#161616"/>
+      </marker>
+    </defs>
+
+    <rect width="1040" height="468" fill="#f4efe4"/>
+
+    <g stroke="#161616" stroke-width="1" fill="none">
+      <circle cx="20" cy="20" r="5"/><line x1="12" y1="20" x2="28" y2="20"/><line x1="20" y1="12" x2="20" y2="28"/>
+      <circle cx="1020" cy="20" r="5"/><line x1="1012" y1="20" x2="1028" y2="20"/><line x1="1020" y1="12" x2="1020" y2="28"/>
+    </g>
+
+    <rect x="38" y="22" width="12" height="36" fill="#4f46e5"/>
+    <rect x="50" y="22" width="8" height="36" fill="#e11d48"/>
+    <rect x="58" y="22" width="6" height="36" fill="#0284c7"/>
+    <text x="74" y="40" fill="#161616" font-size="23" font-weight="800" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-0.4">RENDERING ARCHITECTURE</text>
+    <text x="74" y="57" fill="#4a463f" font-size="12.5">Unified rendering interface, in-tree loaders, and dual backend execution</text>
+    <text x="996" y="42" fill="#161616" font-size="12" font-weight="700" text-anchor="end">PLATE I</text>
+
+    <polygon points="656,76 664,84 664,148 46,148 38,140 656,140" fill="url(#ht1)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="656" y1="140" x2="664" y2="148" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="76" width="618" height="64" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <text x="54" y="102" fill="#161616" font-size="14" font-weight="700">Application / Renderer</text>
+    <text x="54" y="125" fill="#4a463f" font-size="12.5">Scene passes · lighting · post-processing · debug overlay</text>
+
+    <polygon points="996,76 1004,84 1004,148 726,148 718,140 996,140" fill="url(#ht1)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="140" x2="1004" y2="148" stroke="#161616" stroke-width="1.4"/>
+    <rect x="718" y="76" width="278" height="64" fill="#e9e3d5" stroke="#161616" stroke-width="1.6"/>
+    <text x="734" y="102" fill="#161616" font-size="13.5" font-weight="700">In-tree utilities</text>
+    <text x="982" y="102" fill="#4338ca" font-size="11" font-weight="700" text-anchor="end">FROM SCRATCH</text>
+    <text x="734" y="125" fill="#4a463f" font-size="12">Math · JSON · PNG/HDR · glTF</text>
+
+    <line x1="718" y1="108" x2="668" y2="108" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <line x1="348" y1="148" x2="348" y2="174" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <line x1="860" y1="148" x2="860" y2="174" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+    <polygon points="996,178 1004,186 1004,288 46,288 38,280 996,280" fill="url(#htIris1)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="280" x2="1004" y2="288" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="178" width="958" height="102" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <rect x="38" y="178" width="958" height="28" fill="#4338ca" stroke="#161616" stroke-width="1.6"/>
+    <text x="54" y="197" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0.8">UNIFIED RENDERING API</text>
+    <text x="980" y="197" fill="#e0e7ff" font-size="11.5" text-anchor="end">backend-agnostic resources, commands &amp; shaders</text>
+
+    <line x1="277" y1="206" x2="277" y2="280" stroke="#161616" stroke-width="1.3"/>
+    <line x1="517" y1="206" x2="517" y2="280" stroke="#161616" stroke-width="1.3"/>
+    <line x1="757" y1="206" x2="757" y2="280" stroke="#161616" stroke-width="1.3"/>
+
+    <text x="157" y="236" fill="#161616" font-size="13" font-weight="700" text-anchor="middle">Device &amp; Queues</text>
+    <text x="157" y="258" fill="#4a463f" font-size="12" text-anchor="middle">graphics, compute, copy</text>
+    <text x="397" y="236" fill="#161616" font-size="13" font-weight="700" text-anchor="middle">Resources &amp; Views</text>
+    <text x="397" y="258" fill="#4a463f" font-size="12" text-anchor="middle">buffers, images, samplers</text>
+    <text x="637" y="236" fill="#161616" font-size="13" font-weight="700" text-anchor="middle">Frame Contexts</text>
+    <text x="637" y="258" fill="#4a463f" font-size="12" text-anchor="middle">command recording &amp; sync</text>
+    <text x="877" y="236" fill="#161616" font-size="13" font-weight="700" text-anchor="middle">Bindless Shaders</text>
+    <text x="877" y="258" fill="#4a463f" font-size="12" text-anchor="middle">single shared HLSL layout</text>
+
+    <line x1="268" y1="288" x2="268" y2="314" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <line x1="766" y1="288" x2="766" y2="314" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+    <polygon points="498,318 506,326 506,390 46,390 38,382 498,382" fill="url(#ht1)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="498" y1="382" x2="506" y2="390" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="318" width="460" height="64" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <rect x="38" y="318" width="52" height="64" fill="#dc2626" stroke="#161616" stroke-width="1.6"/>
+    <text x="64" y="355" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">VK</text>
+    <text x="104" y="343" fill="#161616" font-size="13.5" font-weight="700">Vulkan 1.3 Backend</text>
+    <text x="104" y="366" fill="#4a463f" font-size="12">SPIR-V shaders · descriptor set · barriers &amp; memory</text>
+
+    <polygon points="996,318 1004,326 1004,390 544,390 536,382 996,382" fill="url(#ht1)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="382" x2="1004" y2="390" stroke="#161616" stroke-width="1.4"/>
+    <rect x="536" y="318" width="460" height="64" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <rect x="536" y="318" width="58" height="64" fill="#0284c7" stroke="#161616" stroke-width="1.6"/>
+    <text x="565" y="355" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">DX12</text>
+    <text x="608" y="343" fill="#161616" font-size="13.5" font-weight="700">DirectX 12 Backend</text>
+    <text x="608" y="366" fill="#4a463f" font-size="12">DXIL shaders · descriptor heaps · barriers &amp; memory</text>
+
+    <line x1="268" y1="390" x2="268" y2="412" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <line x1="766" y1="390" x2="766" y2="412" stroke="#161616" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+    <polygon points="996,416 1004,424 1004,454 46,454 38,446 996,446" fill="url(#ht1)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="446" x2="1004" y2="454" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="416" width="958" height="30" fill="#161616"/>
+    <text x="517" y="436" fill="#fbf9f4" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.5">GPU HARDWARE</text>
+  </svg>
+</main>

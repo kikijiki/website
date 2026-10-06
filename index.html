@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Matteo Bernacchia — software engineer and projects.">
+    <title>Matteo Bernacchia</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/fonts/dejavu-sans-mono-icons.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/styles.css?v=27">
+  </head>
+  <body>
+    <header>
+      <h1>Matteo Bernacchia</h1>
+      <p>Software engineer in Tokyo.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p><span class="motto" lang="la">Opus artificem probat</span>: AI, systems, graphics, cloud and dev tools.</p>
+        <ul class="links">
+          <li><a href="https://github.com/kikijiki" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/kikijiki" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:hello@kikijiki.com">Email</a></li>
+        </ul>
+      </section>
+
+      <div class="tabs">
+        <span id="tab-projects-anchor" class="tab-anchor"></span>
+        <span id="tab-resume-anchor" class="tab-anchor"></span>
+        <nav class="tab-nav">
+          <a href="#tab-projects-anchor" id="tab-projects-label">Projects</a>
+          <a href="#tab-resume-anchor" id="tab-resume-label">Experience</a>
+        </nav>
+
+        <section class="tab-panel" id="panel-projects" aria-labelledby="tab-projects-label">
+        <p>Selected personal and open-source projects.</p>
+
+        <ul class="projects">
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">╭─────╮
+│  ╭╮ │
+│━╭..╮│
+│━╰──╯│
+╰─────╯</pre>
+                <div class="project-summary">
+                  <h3>poot <span class="project-links"><a href="https://github.com/kikijiki/poot" target="_blank" rel="noopener">repo</a> · <a href="https://kikijiki.github.io/poot/" target="_blank" rel="noopener">website</a></span></h3>
+                  <p>A from-scratch LLM inference engine with graph tracing, kernel fusion, and multiple GPU backends.</p>
+                  <small>rust · llm inference · graph ir · wgpu · rocm · cuda</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="poot-gallery">
+                  <label for="lb-poot-1"><img src="/projects/poot/compilation-pipeline-thumb.webp" width="368" height="360" alt="Pipeline from model code through graph IR, optimization, planning and kernel IR to four backends: wgpu and raw Vulkan through SPIR-V, PTX on NVIDIA, and ROCm on AMD" loading="lazy" decoding="async"></label>
+                  <label for="lb-poot-2"><img src="/projects/poot/model-tracing-thumb.webp" width="588" height="360" alt="A model written as a Rust function, traced into a graph IR that the CPU oracle or the planner consumes" loading="lazy" decoding="async"></label>
+                  <label for="lb-poot-3"><img src="/projects/poot/capture-replay-thumb.webp" width="680" height="360" alt="Per-token slots feeding one captured decode graph, replayed by the PTX, wgpu, raw Vulkan and ROCm backends" loading="lazy" decoding="async"></label>
+                  <label for="lb-poot-4"><img src="/projects/poot/rust-kernels-thumb.webp" width="629" height="360" alt="One Rust kernel imported through pootc and kernel IR and lowered to SPIR-V (wgpu and raw Vulkan), PTX and AMDGCN" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li>Forward pass traced once into a backend-neutral graph of primitive tensor ops, not opaque hand-written kernels.</li>
+                  <li>Generates kernels for fused regions, with imported Rust kernels covering shapes it does not (decode GEMV, flash fallback, gathers).</li>
+                  <li>GPU dispatch sequence captured once and replayed per token (CUDA graph replay, cached wgpu re-encode), to cut launch overhead rather than compute.</li>
+                  <li>Kernels written as real Rust <code>#[kernel]</code> functions lowered to SPIR-V/PTX/AMDGPU, with no cuBLAS or cuDNN.</li>
+                  <li>Models are a <code>Model</code> trait plus a family registry: each architecture traces its own graph from a GGUF or safetensors checkpoint, with GPTQ/AWQ packed quantization kept resident.</li>
+                  <li>One executor contract shared by the wgpu, ROCm and PTX backends, each checked against a CPU oracle.</li>
+                  <li>OpenAI-compatible HTTP API with embeddings, reranking, LoRA adapter management, and metrics; text generation is being reconnected to the new single-sequence driver.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-poot" id="lb-poot-1" class="lb-radio" aria-label="Pipeline from model code through graph IR, optimization, planning and kernel IR to four backends: wgpu and raw Vulkan through SPIR-V, PTX on NVIDIA, and ROCm on AMD"><div class="lightbox" id="lightbox-poot-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/poot/compilation-pipeline.webp" width="2400" height="2350" alt="Pipeline from model code through graph IR, optimization, planning and kernel IR to four backends: wgpu and raw Vulkan through SPIR-V, PTX on NVIDIA, and ROCm on AMD" loading="lazy" decoding="async"><label class="lb-prev" for="lb-poot-4" aria-label="Previous image">‹</label><label class="lb-next" for="lb-poot-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-poot" id="lb-poot-2" class="lb-radio" aria-label="A model written as a Rust function, traced into a graph IR that the CPU oracle or the planner consumes"><div class="lightbox" id="lightbox-poot-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/poot/model-tracing.webp" width="2400" height="1470" alt="A model written as a Rust function, traced into a graph IR that the CPU oracle or the planner consumes" loading="lazy" decoding="async"><label class="lb-prev" for="lb-poot-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-poot-3" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-poot" id="lb-poot-3" class="lb-radio" aria-label="Per-token slots feeding one captured decode graph, replayed by the PTX, wgpu, raw Vulkan and ROCm backends"><div class="lightbox" id="lightbox-poot-3"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/poot/capture-replay.webp" width="2400" height="1270" alt="Per-token slots feeding one captured decode graph, replayed by the PTX, wgpu, raw Vulkan and ROCm backends" loading="lazy" decoding="async"><label class="lb-prev" for="lb-poot-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-poot-4" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-poot" id="lb-poot-4" class="lb-radio" aria-label="One Rust kernel imported through pootc and kernel IR and lowered to SPIR-V (wgpu and raw Vulkan), PTX and AMDGCN"><div class="lightbox" id="lightbox-poot-4"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/poot/rust-kernels.webp" width="2400" height="1374" alt="One Rust kernel imported through pootc and kernel IR and lowered to SPIR-V (wgpu and raw Vulkan), PTX and AMDGCN" loading="lazy" decoding="async"><label class="lb-prev" for="lb-poot-3" aria-label="Previous image">‹</label><label class="lb-next" for="lb-poot-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">┌─────┐
+│■■□  │
+│■□ □ │
+│■ □□ │
+└─────┘</pre>
+                <div class="project-summary">
+                  <h3>mfw <span class="project-links"><a href="https://github.com/kikijiki/mfw" target="_blank" rel="noopener">repo</a></span></h3>
+                  <p>A local-first orchestrator that runs fleets of coding agents across your projects, from goals to verified, merged work.</p>
+                  <small>typescript · multi-agent orchestration · bwrap sandbox · mcp · git</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="mfw-gallery">
+                  <label for="lb-mfw-1"><img src="/projects/mfw/desk-thumb.webp" width="576" height="360" alt="mfw project desk: the lead's status with verified claim marks, a waiting note, and the plan" loading="lazy" decoding="async"></label>
+                  <label for="lb-mfw-2"><img src="/projects/mfw/task-definition-thumb.webp" width="576" height="360" alt="mfw task screen: checklist, dependencies, and host-verified claim marks" loading="lazy" decoding="async"></label>
+                  <label for="lb-mfw-3"><img src="/projects/mfw/desk-run-thumb.webp" width="576" height="360" alt="mfw agent run live on the desk: searchable transcript, filters, and steering" loading="lazy" decoding="async"></label>
+                  <label for="lb-mfw-4"><img src="/projects/mfw/task-review-thumb.webp" width="576" height="360" alt="mfw diff review: syntax-highlighted changes waiting on human approval" loading="lazy" decoding="async"></label>
+                  <label for="lb-mfw-5"><img src="/projects/mfw/spend-thumb.webp" width="576" height="360" alt="mfw spending: daily bars against the shared machine cap and breakdown by tool" loading="lazy" decoding="async"></label>
+                  <label for="lb-mfw-6"><img src="/projects/mfw/fleet-thumb.webp" width="576" height="360" alt="mfw capacity: hosts, subscription windows, harnesses, and budgets" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li><strong>Board (<code>mfw-board</code>):</strong> standalone git-backed markdown task board (CLI and library) with typed fields, cycle-checked dependencies, conflict-free batching, and lock-safe claiming.</li>
+                  <li><strong>Orchestration:</strong> per-project lead that plans work, picks harnesses and models, runs parallel or competing attempts, and records auditable, overridable decisions.</li>
+                  <li><strong>Containment &amp; verification:</strong> runs Claude Code and Codex in <code>bwrap</code> sandboxes with isolated clones and allowlisted egress; returns git bundles, runs checks offline, and gates host-executed file edits on approval.</li>
+                  <li><strong>Desk UI:</strong> mobile-friendly local web app for plans, live steering, diff review, spend caps, and fleet capacity, separating host-verified facts (<code>seen</code>) from agent reports (<code>told</code>) and inference (<code>my read</code>).</li>
+                  <li><strong>Ecosystem:</strong> audited dev environments (<code>mfw env allow</code>), resource coordination, triggers, MCP server, and experimental RunPod/SSH targets.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-mfw" id="lb-mfw-1" class="lb-radio" aria-label="mfw project desk: the lead's status with verified claim marks, a waiting note, and the plan"><div class="lightbox" id="lightbox-mfw-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/mfw/desk.webp" width="2880" height="1800" alt="mfw project desk: the lead's status with verified claim marks, a waiting note, and the plan" loading="lazy" decoding="async"><label class="lb-prev" for="lb-mfw-6" aria-label="Previous image">‹</label><label class="lb-next" for="lb-mfw-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-mfw" id="lb-mfw-2" class="lb-radio" aria-label="mfw task screen: checklist, dependencies, and host-verified claim marks"><div class="lightbox" id="lightbox-mfw-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/mfw/task-definition.webp" width="2880" height="1800" alt="mfw task screen: checklist, dependencies, and host-verified claim marks" loading="lazy" decoding="async"><label class="lb-prev" for="lb-mfw-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-mfw-3" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-mfw" id="lb-mfw-3" class="lb-radio" aria-label="mfw agent run live on the desk: searchable transcript, filters, and steering"><div class="lightbox" id="lightbox-mfw-3"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/mfw/desk-run.webp" width="2880" height="1800" alt="mfw agent run live on the desk: searchable transcript, filters, and steering" loading="lazy" decoding="async"><label class="lb-prev" for="lb-mfw-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-mfw-4" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-mfw" id="lb-mfw-4" class="lb-radio" aria-label="mfw diff review: syntax-highlighted changes waiting on human approval"><div class="lightbox" id="lightbox-mfw-4"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/mfw/task-review.webp" width="2880" height="1800" alt="mfw diff review: syntax-highlighted changes waiting on human approval" loading="lazy" decoding="async"><label class="lb-prev" for="lb-mfw-3" aria-label="Previous image">‹</label><label class="lb-next" for="lb-mfw-5" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-mfw" id="lb-mfw-5" class="lb-radio" aria-label="mfw spending: daily bars against the shared machine cap and breakdown by tool"><div class="lightbox" id="lightbox-mfw-5"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/mfw/spend.webp" width="2880" height="1800" alt="mfw spending: daily bars against the shared machine cap and breakdown by tool" loading="lazy" decoding="async"><label class="lb-prev" for="lb-mfw-4" aria-label="Previous image">‹</label><label class="lb-next" for="lb-mfw-6" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-mfw" id="lb-mfw-6" class="lb-radio" aria-label="mfw capacity: hosts, subscription windows, harnesses, and budgets"><div class="lightbox" id="lightbox-mfw-6"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/mfw/fleet.webp" width="2880" height="1800" alt="mfw capacity: hosts, subscription windows, harnesses, and budgets" loading="lazy" decoding="async"><label class="lb-prev" for="lb-mfw-5" aria-label="Previous image">‹</label><label class="lb-next" for="lb-mfw-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">┌─────┐
+│C:\  │
+│└─┬─■│
+│  └─□│
+└─────┘</pre>
+                <div class="project-summary">
+                  <h3>ntfs-reader <span class="project-links"><a href="https://github.com/kikijiki/ntfs-reader" target="_blank" rel="noopener">repo</a></span></h3>
+                  <p>Fast in-memory scans of the NTFS master file table and a reader for the USN change journal.</p>
+                  <small>rust · windows · ntfs · mft · usn journal · filesystems</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="ntfs-reader-gallery">
+                  <label for="lb-ntfs-reader-1"><img src="/projects/ntfs-reader/mft-record-anatomy-thumb.webp" width="557" height="360" alt="From the raw volume and boot sector to an MFT file record and its attributes" loading="lazy" decoding="async"></label>
+                  <label for="lb-ntfs-reader-2"><img src="/projects/ntfs-reader/read-pipeline-thumb.webp" width="604" height="360" alt="Reading the whole MFT into memory, iterating files and resolving paths through parent references" loading="lazy" decoding="async"></label>
+                  <label for="lb-ntfs-reader-3"><img src="/projects/ntfs-reader/usn-journal-flow-thumb.webp" width="600" height="360" alt="USN journal reader: options, records, and rename matching through a history" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li>$MFT read straight off the raw volume into memory and parsed in one pass, not through Windows file-enumeration APIs.</li>
+                  <li>Full-volume iteration with resolved paths in 3.9s, down from 12.3s uncached.</li>
+                  <li>USN change journal read live, with event-mask filtering and a choice of start position (beginning, next, or a specific USN).</li>
+                  <li>Renames tracked across journal events by matching the new name back to the old path from an in-memory history.</li>
+                  <li>Deleted files supported: resolve their old paths, read their data back, and check whether it survived.</li>
+                  <li>Memory-bounded modes for huge volumes: stream the table in chunks, load a compact form that uses 30 to 70 percent less memory, or cap the path cache.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-ntfs-reader" id="lb-ntfs-reader-1" class="lb-radio" aria-label="From the raw volume and boot sector to an MFT file record and its attributes"><div class="lightbox" id="lightbox-ntfs-reader-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/ntfs-reader/mft-record-anatomy.webp" width="2400" height="1550" alt="From the raw volume and boot sector to an MFT file record and its attributes" loading="lazy" decoding="async"><label class="lb-prev" for="lb-ntfs-reader-3" aria-label="Previous image">‹</label><label class="lb-next" for="lb-ntfs-reader-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-ntfs-reader" id="lb-ntfs-reader-2" class="lb-radio" aria-label="Reading the whole MFT into memory, iterating files and resolving paths through parent references"><div class="lightbox" id="lightbox-ntfs-reader-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/ntfs-reader/read-pipeline.webp" width="2400" height="1430" alt="Reading the whole MFT into memory, iterating files and resolving paths through parent references" loading="lazy" decoding="async"><label class="lb-prev" for="lb-ntfs-reader-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-ntfs-reader-3" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-ntfs-reader" id="lb-ntfs-reader-3" class="lb-radio" aria-label="USN journal reader: options, records, and rename matching through a history"><div class="lightbox" id="lightbox-ntfs-reader-3"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/ntfs-reader/usn-journal-flow.webp" width="2400" height="1440" alt="USN journal reader: options, records, and rename matching through a history" loading="lazy" decoding="async"><label class="lb-prev" for="lb-ntfs-reader-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-ntfs-reader-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">┌─────┐
+│ ▂▅▇ │
+│ exec│
+│ ▸ ok│
+└─────┘</pre>
+                <div class="project-summary">
+                  <h3>jevmon <span class="project-links"><a href="https://github.com/kikijiki/jevmon" target="_blank" rel="noopener">repo</a></span></h3>
+                  <p>A Linux process monitor for agent swarms that uses a small decision model instead of hardcoded rules to flag suspicious or dangerous commands.</p>
+                  <small>python · rust · ebpf · jev · laya · decision models · fine-tuning</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="jevmon-gallery">
+                  <label for="lb-jevmon-1"><img src="/projects/jevmon/detail-thumb.webp" width="582" height="360" alt="jevmon terminal client: live list of judged process launches with the verdict detail, safe, warn or crit probabilities and the context the model saw" loading="lazy" decoding="async"></label>
+                  <label for="lb-jevmon-2"><img src="/projects/jevmon/learning-thumb.webp" width="709" height="360" alt="Learning curves: held-out macro-F1 of the three judge models against the number of training families, one panel per evaluation set" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li>Scores each process launch in context (<code>safe</code>, <code>warn</code>, or <code>crit</code>) from execution metadata rather than static name or command blocklists.</li>
+                  <li>Background daemon fed by eBPF <code>exec</code> tracing (with a <code>/proc</code> fallback) and a live terminal client to follow verdicts and add allow rules.</li>
+                  <li>Five selectable judge models (linear heads on frozen embeddings or merged LoRA adapters across Laya, Ettin-1B, and Qwen3-Embedding-8B), trained and scored on lab scenarios, synthetic launches, and public datasets.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-jevmon" id="lb-jevmon-1" class="lb-radio" aria-label="jevmon terminal client: live list of judged process launches with the verdict detail, safe, warn or crit probabilities and the context the model saw"><div class="lightbox" id="lightbox-jevmon-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/jevmon/detail.webp" width="2200" height="1360" alt="jevmon terminal client: live list of judged process launches with the verdict detail, safe, warn or crit probabilities and the context the model saw" loading="lazy" decoding="async"><label class="lb-prev" for="lb-jevmon-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-jevmon-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-jevmon" id="lb-jevmon-2" class="lb-radio" aria-label="Learning curves: held-out macro-F1 of the three judge models against the number of training families, one panel per evaluation set"><div class="lightbox" id="lightbox-jevmon-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/jevmon/learning.webp" width="1300" height="660" alt="Learning curves: held-out macro-F1 of the three judge models against the number of training families, one panel per evaluation set" loading="lazy" decoding="async"><label class="lb-prev" for="lb-jevmon-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-jevmon-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">┏━━━━━┓
+┃▓▒░  ┃
+┃ ▓▒░ ┃
+┃  ▓▒░┃
+┗━━━━━┛</pre>
+                <div class="project-summary">
+                  <h3>vuldir <span class="project-links"><a href="https://github.com/kikijiki/vuldir" target="_blank" rel="noopener">repo</a></span></h3>
+                  <p>A unified rendering API for Vulkan and DirectX 12, built without third-party libraries.</p>
+                  <small>c++ · cmake · graphics · vulkan · directx 12 · hlsl</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="vuldir-gallery">
+                  <label for="lb-vuldir-1"><img src="/projects/vuldir/sample-thumb.webp" width="576" height="360" alt="Sample renderer showing a glTF helmet with the debug UI open" loading="lazy" decoding="async"></label>
+                  <label for="lb-vuldir-2"><img src="/projects/vuldir/architecture-layers-thumb.webp" width="800" height="360" alt="One common API over Vulkan 1.3 and DirectX 12 backends with a shared bindless shader layout" loading="lazy" decoding="async"></label>
+                  <label for="lb-vuldir-3"><img src="/projects/vuldir/bindless-descriptors-thumb.webp" width="761" height="360" alt="Bindless descriptors: device-owned heaps, stable indices, and deferred index reuse" loading="lazy" decoding="async"></label>
+                  <label for="lb-vuldir-4"><img src="/projects/vuldir/frame-command-flow-thumb.webp" width="749" height="360" alt="Per-context frame ring of command pools and virtual resource state tracking committed on submit" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li>One bindless API over Vulkan 1.3 and DirectX 12, omitting either backend's native binding model entirely.</li>
+                  <li>Device-owned descriptor heaps for stable resource indices that mean the same thing on both backends.</li>
+                  <li>Resource state is tracked virtually while recording and published atomically on submit, so contexts record and submit concurrently.</li>
+                  <li>Resource management, math, and PNG/HDR/JSON/glTF loaders are all from scratch, no third-party rendering libraries.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-vuldir" id="lb-vuldir-1" class="lb-radio" aria-label="Sample renderer showing a glTF helmet with the debug UI open"><div class="lightbox" id="lightbox-vuldir-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/vuldir/sample.webp" width="2048" height="1280" alt="Sample renderer showing a glTF helmet with the debug UI open" loading="lazy" decoding="async"><label class="lb-prev" for="lb-vuldir-4" aria-label="Previous image">‹</label><label class="lb-next" for="lb-vuldir-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-vuldir" id="lb-vuldir-2" class="lb-radio" aria-label="One common API over Vulkan 1.3 and DirectX 12 backends with a shared bindless shader layout"><div class="lightbox" id="lightbox-vuldir-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/vuldir/architecture-layers.webp" width="2400" height="1080" alt="One common API over Vulkan 1.3 and DirectX 12 backends with a shared bindless shader layout" loading="lazy" decoding="async"><label class="lb-prev" for="lb-vuldir-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-vuldir-3" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-vuldir" id="lb-vuldir-3" class="lb-radio" aria-label="Bindless descriptors: device-owned heaps, stable indices, and deferred index reuse"><div class="lightbox" id="lightbox-vuldir-3"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/vuldir/bindless-descriptors.webp" width="2400" height="1135" alt="Bindless descriptors: device-owned heaps, stable indices, and deferred index reuse" loading="lazy" decoding="async"><label class="lb-prev" for="lb-vuldir-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-vuldir-4" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-vuldir" id="lb-vuldir-4" class="lb-radio" aria-label="Per-context frame ring of command pools and virtual resource state tracking committed on submit"><div class="lightbox" id="lightbox-vuldir-4"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/vuldir/frame-command-flow.webp" width="2400" height="1154" alt="Per-context frame ring of command pools and virtual resource state tracking committed on submit" loading="lazy" decoding="async"><label class="lb-prev" for="lb-vuldir-3" aria-label="Previous image">‹</label><label class="lb-next" for="lb-vuldir-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">┌─────┐
+│▮ ▮ ▮│
+│  ●  │
+│ ╱┴╲ │
+└─────┘</pre>
+                <div class="project-summary">
+                  <h3>combeanie <span class="project-links"><a href="https://github.com/kikijiki/combeanie" target="_blank" rel="noopener">repo</a> · <a href="https://kikijiki.github.io/combeanie/" target="_blank" rel="noopener">website</a></span></h3>
+                  <p>A simulation-first robotics system for vision-guided beverage restocking in refrigerated shelves.</p>
+                  <small>c++ · python · ros 2 · gazebo · moveit 2 · robotics</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="combeanie-gallery">
+                                    <label for="lb-combeanie-8" class="video-thumb"><img src="/projects/combeanie/media/restocking-showcase-poster-thumb.webp" width="640" height="360" alt="Combeanie restocking demo in the realistic store scene: a packed shelf and back room with textured products in several shapes" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-1"><img src="/projects/combeanie/img/schematics/layout-plan.svg" width="980" height="620" alt="Combined workcell and robot plan" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-2"><img src="/projects/combeanie/img/schematics/robot-orthographic.svg" width="980" height="560" alt="Robot side and front orthographic views" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-3"><img src="/projects/combeanie/img/schematics/workcell-top-side.svg" width="1000" height="780" alt="Workcell top and side views" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-4"><img src="/projects/combeanie/img/schematics/lane-cross-section.svg" width="900" height="420" alt="Gravity-fed lane cross-section" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-5"><img src="/projects/combeanie/img/perception/catalogue-thumb.webp" width="960" height="340" alt="Catalogue of 20 fictional products, round cans, contoured bottles and box cartons, with generated labels" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-6"><img src="/projects/combeanie/img/schematics/identity-ladder.svg" width="1000" height="548" alt="Identity ladder: barcode, label text, another look (optionally after turning the product), then a human; nothing is named without evidence" loading="lazy" decoding="async"></label>
+                  <label for="lb-combeanie-7"><img src="/projects/combeanie/img/schematics/perception-data-flow.svg" width="1000" height="622" alt="Perception data flow from the wrist and overhead cameras through the tray survey, identity and lane stock to the inventory" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li>Deterministic pipeline (state machine, world-state validation, geometric grasp/placement, MoveIt planning); learned adapters can only select among authorized primitives, never bypass planning or command joints.</li>
+                  <li>Live world-state gating: perceived obstacles absent from scenario files constrain execution, stale geometry refuses to move joints, and unproven runs halt safely with the reason stated.</li>
+                  <li>Autonomous restocking loop that surveys shelf and tray deficits and routes transfers by lane cost, avoiding occupied or obstructed lanes until no valid pair remains.</li>
+                  <li>Evidence-gated vision identity: checks barcode first, then label text, then another viewing angle, deferring to a human rather than guessing on look-alike products.</li>
+                  <li>Depth-based lane stock counting with inventory split into confirmed, assumed, and reported counts, flagging unreadable lanes explicitly.</li>
+                  <li>Seeded, byte-deterministic failure replay and pre-registered evaluation across generated round and box products, with failed and inconclusive runs published.</li>
+                </ul>
+<form class="lightboxes">
+                                <input type="radio" name="lb-combeanie" id="lb-combeanie-8" class="lb-radio" aria-label="Combeanie restocking demo in the realistic store scene: a packed shelf and back room with textured products in several shapes"><div class="lightbox" id="lightbox-combeanie-8"><button type="reset" class="lb-close" aria-label="Close"></button><video controls playsinline preload="none" poster="/projects/combeanie/media/restocking-showcase-poster.webp" width="1280" height="720"><source src="/projects/combeanie/media/restocking-showcase.mp4" type="video/mp4"></video><label class="lb-prev" for="lb-combeanie-7" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-1" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-1" class="lb-radio" aria-label="Combined workcell and robot plan"><div class="lightbox" id="lightbox-combeanie-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/schematics/layout-plan.svg" width="980" height="620" alt="Combined workcell and robot plan" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-8" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-2" class="lb-radio" aria-label="Robot side and front orthographic views"><div class="lightbox" id="lightbox-combeanie-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/schematics/robot-orthographic.svg" width="980" height="560" alt="Robot side and front orthographic views" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-3" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-3" class="lb-radio" aria-label="Workcell top and side views"><div class="lightbox" id="lightbox-combeanie-3"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/schematics/workcell-top-side.svg" width="1000" height="780" alt="Workcell top and side views" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-4" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-4" class="lb-radio" aria-label="Gravity-fed lane cross-section"><div class="lightbox" id="lightbox-combeanie-4"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/schematics/lane-cross-section.svg" width="900" height="420" alt="Gravity-fed lane cross-section" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-3" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-5" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-5" class="lb-radio" aria-label="Catalogue of 20 fictional products, round cans, contoured bottles and box cartons, with generated labels"><div class="lightbox" id="lightbox-combeanie-5"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/perception/catalogue.webp" width="960" height="340" alt="Catalogue of 20 fictional products, round cans, contoured bottles and box cartons, with generated labels" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-4" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-6" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-6" class="lb-radio" aria-label="Identity ladder: barcode, label text, another look (optionally after turning the product), then a human; nothing is named without evidence"><div class="lightbox" id="lightbox-combeanie-6"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/schematics/identity-ladder.svg" width="1000" height="548" alt="Identity ladder: barcode, label text, another look (optionally after turning the product), then a human; nothing is named without evidence" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-5" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-7" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-combeanie" id="lb-combeanie-7" class="lb-radio" aria-label="Perception data flow from the wrist and overhead cameras through the tray survey, identity and lane stock to the inventory"><div class="lightbox" id="lightbox-combeanie-7"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/combeanie/img/schematics/perception-data-flow.svg" width="1000" height="622" alt="Perception data flow from the wrist and overhead cameras through the tray survey, identity and lane stock to the inventory" loading="lazy" decoding="async"><label class="lb-prev" for="lb-combeanie-6" aria-label="Previous image">‹</label><label class="lb-next" for="lb-combeanie-8" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">╭─────╮
+│  ╭● │
+│ ●┼● │
+│  ╰● │
+╰─────╯</pre>
+                <div class="project-summary">
+                  <h3>orgonzola <span class="project-links"><a href="https://github.com/kikijiki/orgonzola" target="_blank" rel="noopener">repo</a></span></h3>
+                  <p>Local-first GitHub organization intelligence for engineering leads, teams, and project health.</p>
+                  <small>rust · typescript · tauri · react · github · sqlite · rag</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="orgonzola-gallery">
+                  <label for="lb-orgonzola-1"><img src="/projects/orgonzola/attention-thumb.webp" width="269" height="360" alt="orgonzola Attention tab with an AI summary of items needing attention" loading="lazy" decoding="async"></label>
+                  <label for="lb-orgonzola-2"><img src="/projects/orgonzola/dashboard-thumb.webp" width="269" height="360" alt="orgonzola Dashboard with health scorecard, DORA metrics and sprint commitment" loading="lazy" decoding="async"></label>
+                  <label for="lb-orgonzola-3"><img src="/projects/orgonzola/code-hotspots-thumb.webp" width="269" height="360" alt="orgonzola Code tab with a churn heatmap and code risk list" loading="lazy" decoding="async"></label>
+                  <label for="lb-orgonzola-4"><img src="/projects/orgonzola/standup-thumb.webp" width="269" height="360" alt="orgonzola Standup tab with a weekly digest" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li>GitHub activity indexed into teams, sprints, and work items as real linked records, not just labels.</li>
+                  <li>Code and threads chunked and embedded into a vector store for RAG-based semantic retrieval.</li>
+                  <li>Deterministic rules applied first and cheaply (stale PRs, merges without review, failing CI).</li>
+                  <li>LLM limited to fuzzy judgment; the tool stays useful with it switched off.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-orgonzola" id="lb-orgonzola-1" class="lb-radio" aria-label="orgonzola Attention tab with an AI summary of items needing attention"><div class="lightbox" id="lightbox-orgonzola-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/orgonzola/attention.webp" width="1544" height="2064" alt="orgonzola Attention tab with an AI summary of items needing attention" loading="lazy" decoding="async"><label class="lb-prev" for="lb-orgonzola-4" aria-label="Previous image">‹</label><label class="lb-next" for="lb-orgonzola-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-orgonzola" id="lb-orgonzola-2" class="lb-radio" aria-label="orgonzola Dashboard with health scorecard, DORA metrics and sprint commitment"><div class="lightbox" id="lightbox-orgonzola-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/orgonzola/dashboard.webp" width="1544" height="2064" alt="orgonzola Dashboard with health scorecard, DORA metrics and sprint commitment" loading="lazy" decoding="async"><label class="lb-prev" for="lb-orgonzola-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-orgonzola-3" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-orgonzola" id="lb-orgonzola-3" class="lb-radio" aria-label="orgonzola Code tab with a churn heatmap and code risk list"><div class="lightbox" id="lightbox-orgonzola-3"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/orgonzola/code-hotspots.webp" width="1544" height="2064" alt="orgonzola Code tab with a churn heatmap and code risk list" loading="lazy" decoding="async"><label class="lb-prev" for="lb-orgonzola-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-orgonzola-4" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-orgonzola" id="lb-orgonzola-4" class="lb-radio" aria-label="orgonzola Standup tab with a weekly digest"><div class="lightbox" id="lightbox-orgonzola-4"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/orgonzola/standup.webp" width="1544" height="2064" alt="orgonzola Standup tab with a weekly digest" loading="lazy" decoding="async"><label class="lb-prev" for="lb-orgonzola-3" aria-label="Previous image">‹</label><label class="lb-next" for="lb-orgonzola-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <pre class="project-icon" aria-hidden="true">╭─────╮
+│ ▗█▖ │
+│▟▓▒▙ │
+│ ▝▀▘ │
+╰─────╯</pre>
+                <div class="project-summary">
+                  <h3>Obsidian plugins <span class="project-links"><a href="https://github.com/kikijiki/obsidian-habit-tracker" target="_blank" rel="noopener">Habit Tracker repo</a> · <a href="https://github.com/kikijiki/obsidian-voice-journal" target="_blank" rel="noopener">Voice Journal repo</a></span></h3>
+                  <p>Focused, local-first additions to Obsidian for daily habits and AI-assisted voice journaling.</p>
+                  <small>typescript · obsidian · markdown · local-first · speech-to-text</small>
+                </div>
+              </summary>
+              <div class="project-details">
+                <div class="project-gallery" id="obsidian-gallery">
+                  <label for="lb-obsidian-1"><img src="/projects/obsidian/habit-tracker-thumb.webp" width="296" height="360" alt="Kikijiki Habit Tracker panel with configurable daily habit toggles" loading="lazy" decoding="async"></label>
+                  <label for="lb-obsidian-2"><img src="/projects/obsidian/voice-journal-thumb.webp" width="278" height="360" alt="Kikijiki Voice Journal panel after a completed run, with vault changes to accept or revert above the agent's activity timeline" loading="lazy" decoding="async"></label>
+                </div>
+                <ul class="project-highlights">
+                  <li><strong>Kikijiki Habit Tracker.</strong> A compact desktop and mobile panel that records configurable habits as tags on the current note. <a href="https://community.obsidian.md/plugins/kikijiki-habit-tracker" target="_blank" rel="noopener">Install from Obsidian Community Plugins</a>.</li>
+                  <li><strong>Kikijiki Voice Journal.</strong> Transcribes voice recordings and runs a coding agent to create or update vault notes, keeping audio, transcripts, resumable state, and a live activity timeline so every edit stays traceable. <a href="https://github.com/kikijiki/obsidian-voice-journal" target="_blank" rel="noopener">Source on GitHub</a>.</li>
+                </ul>
+<form class="lightboxes">
+                <input type="radio" name="lb-obsidian" id="lb-obsidian-1" class="lb-radio" aria-label="Kikijiki Habit Tracker panel with configurable daily habit toggles"><div class="lightbox" id="lightbox-obsidian-1"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/obsidian/habit-tracker.webp" width="415" height="504" alt="Kikijiki Habit Tracker panel with configurable daily habit toggles" loading="lazy" decoding="async"><label class="lb-prev" for="lb-obsidian-2" aria-label="Previous image">‹</label><label class="lb-next" for="lb-obsidian-2" aria-label="Next image">›</label></div>
+                <input type="radio" name="lb-obsidian" id="lb-obsidian-2" class="lb-radio" aria-label="Kikijiki Voice Journal panel after a completed run, with vault changes to accept or revert above the agent's activity timeline"><div class="lightbox" id="lightbox-obsidian-2"><button type="reset" class="lb-close" aria-label="Close"></button><img src="/projects/obsidian/voice-journal.webp" width="1118" height="1449" alt="Kikijiki Voice Journal panel after a completed run, with vault changes to accept or revert above the agent's activity timeline" loading="lazy" decoding="async"><label class="lb-prev" for="lb-obsidian-1" aria-label="Previous image">‹</label><label class="lb-next" for="lb-obsidian-1" aria-label="Next image">›</label></div>
+</form>
+              </div>
+            </details>
+          </li>
+        </ul>
+        </section>
+
+        <section class="tab-panel" id="panel-resume" aria-labelledby="tab-resume-label">
+        <p>Software engineer with 10+ years of experience across game development and digital twin platforms, building the foundations other teams depend on: data formats and SDKs, storage and data pipelines, 3D viewers, React UIs, and CI/CD, mostly in Rust, C++, Python, and TypeScript, from design through production release. Hands-on lead across multiple teams, owning architecture and writing code, running platform services on AWS with security hardening and compliance, and working with solutions engineers to deliver for factory customers in Japan and overseas.</p>
+        <p>AI background spans computer vision pipelines for vehicle detection and tracking as well as end-to-end agents (RAG, tool calling, tracing, evals), with an understanding of the field from the underlying math to current techniques. Beyond work, build substantial AI systems of my own, such as a from-scratch LLM inference engine.</p>
+        <p class="resume-download"><a href="/assets/resume.pdf" target="_blank" rel="noopener">Download as PDF (77 KB)</a></p>
+
+        <h3 class="resume-heading">Work Experience</h3>
+        <ul class="resume-entries resume-entries-collapsible">
+          <li>
+            <details>
+              <summary>
+                <div class="resume-entry-head">
+                  <strong>Senior Engineer – Digital Twin Platform</strong>
+                  <span class="resume-dates">Aug 2024 – Present</span>
+                </div>
+                <div class="resume-entry-sub">Woven by Toyota · Tokyo, Japan</div>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li>Led the Visualizer and Data Pipeline teams (6 people in total): requirements gathering, coordination with other teams, task and schedule management, reviews and planning, security audits</li>
+                <li>Worked with solutions engineers to gather needs directly from multiple factories (external companies) in Japan and overseas and feed them into development</li>
+                <li>Designed a unified data format specification, now the core technology used across the platform for telemetry data streaming and storage; implemented the SDK with a Rust core and bindings for C#, Python, and WebAssembly (JavaScript/TypeScript), plus CLI tools and dataframe/Databricks integration; later added snapshots, sharding, and async I/O</li>
+                <li>Implemented a graph-based object storage and data layer that serves every service on the platform and makes onboarding new services fast; supports deduplication, versioning, tags, queries, and recursive operations, backed by an extensive test and fuzzing suite</li>
+                <li>Designed a data model based on an ECS-style architecture where components are the semantic unit of data; implemented the component registry, plus related tooling, documentation, and frontend/backend support</li>
+                <li>Built computer vision pipelines for vehicle detection and tracking: auto-labeling with SAM 3.1, training RF-DETR detectors, a fusion algorithm merging tracks from multiple cameras, and tooling for experimentation</li>
+                <li>Developed a React SPA (TypeScript/Three.js/WebGL) for 3D simulation-data playback with real-world telemetry streaming and frame and asset streaming; met all security requirements and shipped</li>
+                <li>Built a modular viewer engine (data components, logic, signals, rendering) with plugins for 3D models, Gaussian splats, shapes, text, and images, plus a React panels API with ready-made timeline, annotation, inspection, and profiling panels; adopted by multiple teams to build their own visualizers</li>
+                <li>Ported a C#/Unity simulation engine to Rust (Bevy), eliminating licensing fees and improving execution speed by 100x, memory usage by 50x, and binary size by 20x</li>
+                <li>Designed and built an AI agent embedded across a fully working tech demo (project management, simulation editor and execution, visualizers, KPI dashboards), presented at Toyota's public Kakezan showcase in Woven City
+                  <ul>
+                    <li>Agent present throughout the multi-tool, multi-panel app, working seamlessly with the editor, visualizers, and dashboards; RAG, telemetry DB queries, and file/data search integrated as tools</li>
+                    <li>LLMs via AWS Bedrock; OpenTelemetry tracing of turns and tool calls; evals measuring accuracy on common tasks to improve prompts and context design</li>
+                  </ul>
+                </li>
+                <li>Implemented CI/CD pipelines for build, test, benchmarking, audit, SBOM scanning, publishing, documentation websites, and releases; coordinated GitHub migrations for multiple projects</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <div class="resume-entry-head">
+                  <strong>Lead Tools Programmer</strong>
+                  <span class="resume-dates">Sep 2018 – Jul 2024</span>
+                </div>
+                <div class="resume-entry-sub">Square Enix · Tokyo, Japan</div>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li>Led a five-person team developing a company-wide asset platform with ML-powered tagging and captioning</li>
+                <li>Designed a scalable backend using Rust, PyTorch, and PostgreSQL, and built the web interface with Axum and Leptos</li>
+                <li>Developed a visual issue-tracker plugin for Unreal Engine, adopted by three projects (150–300 users total)</li>
+                <li>Created a flexible Jenkins CI/CD template for Unreal Engine projects, reducing setup time by weeks per project</li>
+                <li>Served as technical project manager for a procedural cutscene generation project; pioneered the adoption of Rust for tools</li>
+                <li>Led tools and infrastructure development for a 50-person tech demo team, covering Perforce setup, Jenkins CI, server administration, and Sentry integration</li>
+                <li>Mentored engineers, managed task allocation, handled stakeholder requests, and collaborated with cross-functional teams</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <div class="resume-entry-head">
+                  <strong>Game Programmer – Elden Ring</strong>
+                  <span class="resume-dates">Apr 2015 – Sep 2018</span>
+                </div>
+                <div class="resume-entry-sub">FromSoftware · Tokyo, Japan</div>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li>Implemented the full vegetation system pipeline: a 3ds Max DCC tool, BVH exporter, runtime streaming, and rendering</li>
+                <li>Converted the AI system from single-threaded to multi-threaded execution and improved Havok pathfinding for the open world</li>
+                <li>Created open-world map-building tools that merge assets, events, and metadata across LODs</li>
+                <li>Led the Git migration and GitLab deployment for the engine repositories</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>
+                <div class="resume-entry-head">
+                  <strong>Programmer (Internship)</strong>
+                  <span class="resume-dates">Apr 2014 – Oct 2014</span>
+                </div>
+                <div class="resume-entry-sub">Cygames · Tokyo, Japan</div>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li>Developed the mobile app "O'REILLY COLLECTION" using Unity and Adobe AIR</li>
+                <li>Implemented a custom Yammer-based chat client for internal use</li>
+                <li>Received a commendation from the department lead for outstanding performance</li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+
+        <h3 class="resume-heading">Publications</h3>
+        <ul class="resume-entries">
+          <li>
+            <div class="resume-entry-head">
+              <strong>Believable Fighting Characters in Role-Playing Games Using the BDI Model</strong>
+              <span class="resume-dates">Feb 2015</span>
+            </div>
+            <div class="resume-entry-sub">Matteo Bernacchia, Jun'ichi Hoshino · Information Processing Society of Japan (IPSJ) · <a href="https://cir.nii.ac.jp/crid/1573950402597012736" target="_blank" rel="noopener">cir.nii.ac.jp</a></div>
+          </li>
+          <li>
+            <div class="resume-entry-head">
+              <strong>AI Platform for Supporting Believable Combat in Role-Playing Games</strong>
+              <span class="resume-dates">Nov 2014</span>
+            </div>
+            <div class="resume-entry-sub">Matteo Bernacchia, Jun'ichi Hoshino · Information Processing Society of Japan (IPSJ) · <a href="https://cir.nii.ac.jp/crid/1050574047113723520" target="_blank" rel="noopener">cir.nii.ac.jp</a></div>
+          </li>
+        </ul>
+
+        <h3 class="resume-heading">Skills</h3>
+        <ul class="resume-skills">
+          <li><span class="skill-label">Languages</span><span class="skill-values">Rust, C++, Python, TypeScript/JavaScript, C#, SQL</span></li>
+          <li><span class="skill-label">Engines &amp; Frameworks</span><span class="skill-values">Unreal Engine, React, Three.js, Node.js, DirectX/Vulkan, CUDA</span></li>
+          <li><span class="skill-label">AI &amp; ML</span><span class="skill-values">LLMs/GenAI (Amazon Bedrock), AI agents (tool calling, workflows), MCP, ACP, RAG, prompt/context engineering, evals, PyTorch, MLOps</span></li>
+          <li><span class="skill-label">Tools &amp; Infra</span><span class="skill-values">AWS (EKS), Git, Perforce, GitHub Actions, Jenkins, Docker, Kubernetes, Terraform, OpenTelemetry, Nix, Linux (NixOS)</span></li>
+          <li><span class="skill-label">Spoken Languages</span><span class="skill-values">Italian (Native), English (Professional; TOEFL iBT 110, TOEIC 940), Japanese (JLPT N1)</span></li>
+        </ul>
+
+        <h3 class="resume-heading">Certifications</h3>
+        <ul class="cert-groups">
+          <li>
+            <details>
+              <summary data-count="14">AI &amp; Machine Learning</summary>
+              <ul class="cert-entries">
+                <li>
+                  <div class="resume-entry-head"><strong>Deep Learning Specialization</strong><span class="resume-dates">Feb 2023</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI (Coursera) · <a href="https://coursera.org/verify/specialization/6RH22NB77NLZ" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Natural Language Processing Specialization</strong><span class="resume-dates">Apr 2023</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI (Coursera) · <a href="https://coursera.org/verify/specialization/3C642NJLB56F" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Generative AI with Large Language Models</strong><span class="resume-dates">Aug 2023</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI &amp; AWS (Coursera) · <a href="https://coursera.org/verify/LVZS2GGT3J58" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Generative AI for Software Development Professional Certificate</strong><span class="resume-dates">Oct 2024</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI (Coursera) · <a href="https://coursera.org/verify/professional-cert/W75647JHA4RA" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>PyTorch for Deep Learning Professional Certificate</strong><span class="resume-dates">Nov 2025</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/0d42b126-550f-4e5d-915c-2a86fd90644c" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Deep RL Course</strong><span class="resume-dates">Apr 2023</span></div>
+                  <div class="resume-entry-sub">Hugging Face</div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Getting Started with Deep Learning</strong><span class="resume-dates">Oct 2025</span></div>
+                  <div class="resume-entry-sub">NVIDIA (DLI) · <a href="https://learn.nvidia.com/certificates?id=FN_AeuOXREuuRMjys5ZOkw" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Introduction to AI in the Data Center</strong><span class="resume-dates">Jan 2024</span></div>
+                  <div class="resume-entry-sub">NVIDIA (Coursera) · <a href="https://coursera.org/verify/XHPEPS8RJZ9E" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Generative AI Essentials: Overview and Impact</strong><span class="resume-dates">Jan 2024</span></div>
+                  <div class="resume-entry-sub">University of Michigan (Coursera) · <a href="https://coursera.org/verify/72V99WRMQFS7" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Fine Tune BERT for Text Classification with TensorFlow</strong><span class="resume-dates">Apr 2023</span></div>
+                  <div class="resume-entry-sub">Coursera Project Network · <a href="https://coursera.org/verify/BSU7LRVCETPG" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>The PyTorch Basics You Need to Start Your ML Projects</strong><span class="resume-dates">Mar 2023</span></div>
+                  <div class="resume-entry-sub">Coursera Project Network · <a href="https://coursera.org/verify/DSDHMT8DBEJK" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Building Towards Computer Use with Anthropic</strong><span class="resume-dates">Jan 2025</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI · <a href="https://learn.deeplearning.ai/accomplishments/dffbefed-6abe-460e-a5ef-a13f7354dac8" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>AI-Powered Software and System Design</strong><span class="resume-dates">Oct 2024</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI (Coursera) · <a href="https://www.coursera.org/account/accomplishments/records/1OXABWNQIWDB" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Team Software Engineering with AI</strong><span class="resume-dates">Sep 2024</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI (Coursera) · <a href="https://www.coursera.org/account/accomplishments/records/CXOJBW82R65K" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary data-count="3">MLOps &amp; Data</summary>
+              <ul class="cert-entries">
+                <li>
+                  <div class="resume-entry-head"><strong>Machine Learning Engineering for Production (MLOps) Specialization</strong><span class="resume-dates">Mar 2023</span></div>
+                  <div class="resume-entry-sub">DeepLearning.AI (Coursera) · <a href="https://coursera.org/verify/specialization/ZL4L3UM35DBY" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>MLOps Specialization</strong><span class="resume-dates">Dec 2023</span></div>
+                  <div class="resume-entry-sub">Duke University (Coursera) · <a href="https://coursera.org/verify/specialization/B7VEDLQZ7ASZ" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Advanced Data Analytics Professional Certificate</strong><span class="resume-dates">May 2023</span></div>
+                  <div class="resume-entry-sub">Google (Coursera) · <a href="https://coursera.org/verify/professional-cert/XLWBL67NWSKV" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary data-count="4">Cloud, DevOps &amp; Security</summary>
+              <ul class="cert-entries">
+                <li>
+                  <div class="resume-entry-head"><strong>Container Orchestration using Kubernetes</strong><span class="resume-dates">Jun 2023</span></div>
+                  <div class="resume-entry-sub">Coursera Project Network · <a href="https://coursera.org/verify/QAYHN5P69EPJ" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>AWS Cloud Solutions Architect Professional Certificate</strong><span class="resume-dates">Oct 2026</span></div>
+                  <div class="resume-entry-sub">Amazon Web Services (Coursera) · <a href="https://coursera.org/verify/professional-cert/CBCEOWTYT1P1" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Infrastructure as Code with Terraform</strong><span class="resume-dates">Jul 2026</span></div>
+                  <div class="resume-entry-sub">Google Cloud (Coursera) · <a href="https://www.coursera.org/account/accomplishments/records/JY5NK1LFBTTB" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Cybersecurity Professional Certificate</strong><span class="resume-dates">Dec 2023</span></div>
+                  <div class="resume-entry-sub">Google (Coursera) · <a href="https://coursera.org/verify/professional-cert/NRR4GTZ92FGH" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary data-count="2">Web &amp; Full-Stack Development</summary>
+              <ul class="cert-entries">
+                <li>
+                  <div class="resume-entry-head"><strong>Back-End Developer Professional Certificate</strong><span class="resume-dates">Dec 2023</span></div>
+                  <div class="resume-entry-sub">Meta (Coursera) · <a href="https://coursera.org/verify/professional-cert/E8T8VH5T3SHK" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>Front-End Developer Professional Certificate</strong><span class="resume-dates">Dec 2023</span></div>
+                  <div class="resume-entry-sub">Meta (Coursera) · <a href="https://coursera.org/verify/professional-cert/3JMMNQXT55VF" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary data-count="3">Systems &amp; Languages</summary>
+              <ul class="cert-entries">
+                <li>
+                  <div class="resume-entry-head"><strong>Rust Programming Specialization</strong><span class="resume-dates">Dec 2023</span></div>
+                  <div class="resume-entry-sub">Duke University (Coursera) · <a href="https://coursera.org/verify/specialization/JW6HBY4L9UJW" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>PostgreSQL for Everybody Specialization</strong><span class="resume-dates">Sep 2023</span></div>
+                  <div class="resume-entry-sub">University of Michigan (Coursera) · <a href="https://coursera.org/verify/specialization/VH6CBT4A8F6Y" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+                <li>
+                  <div class="resume-entry-head"><strong>GPU Programming Specialization</strong><span class="resume-dates">Feb 2024</span></div>
+                  <div class="resume-entry-sub">Johns Hopkins University (Coursera) · <a href="https://coursera.org/verify/5WN3BY6CTB7U" target="_blank" rel="noopener">Verify</a></div>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+
+        <h3 class="resume-heading">Education</h3>
+        <ul class="resume-entries">
+          <li>
+            <div class="resume-entry-head">
+              <strong>University of Tsukuba (Graduate School)</strong>
+              <span class="resume-dates">Apr 2013 – Mar 2015</span>
+            </div>
+            <div class="resume-entry-sub">Master's Degree, Systems and Information Engineering, Intelligent Interaction Systems · Tsukuba, Ibaraki, Japan</div>
+            <ul>
+              <li>Researched believable AI characters for role-playing games, based on the BDI (belief–desire–intention) agent model</li>
+            </ul>
+          </li>
+          <li>
+            <div class="resume-entry-head">
+              <strong>Marche Polytechnic University</strong>
+              <span class="resume-dates">Jul 2010</span>
+            </div>
+            <div class="resume-entry-sub">Bachelor's Degree, Information and Automation Engineering · Ancona, Marche, Italy</div>
+            <ul>
+              <li>Thesis: Study of a Software Agent Platform for Healthcare Information Systems (2010, Faculty of Engineering)</li>
+            </ul>
+          </li>
+        </ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

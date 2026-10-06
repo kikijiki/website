@@ -1,0 +1,147 @@
+{
+  "combeanie/img/perception/catalogue": {
+    "sha256": "b5abd617500ba37c7c15029488ff11d43c200cc48e505c9b1a80e8e70fbba5dc",
+    "width": 960,
+    "height": 340
+  },
+  "combeanie/img/perception/registry-box": {
+    "sha256": "ee469469f1eea01ed29c3378d6047c094ec65430eae66a61fee81aa5a5258007",
+    "width": 960,
+    "height": 212
+  },
+  "combeanie/img/perception/registry-can": {
+    "sha256": "d52bbe66b4f303c85b7357c71adbb4c832122d95896306660bce75861c71d5ce",
+    "width": 960,
+    "height": 212
+  },
+  "combeanie/media/restocking-showcase-poster": {
+    "sha256": "c399637a031c89b3f0ca1be4c663f04d5ff751ed5cb42b5531c125ae4751fbd9",
+    "width": 1280,
+    "height": 720
+  },
+  "jevmon/detail": {
+    "sha256": "5edfe7c89082972ac199eb5a03d93dddc8e386d5941cd5f02a363fda53f8ebf0",
+    "width": 2200,
+    "height": 1360
+  },
+  "jevmon/learning": {
+    "sha256": "2019c2bf11ab53573e87bd3c13c622a2a88d0b478e71a0f6e2f803c488204d4d",
+    "width": 1300,
+    "height": 660
+  },
+  "mfw/desk-run": {
+    "sha256": "8c12c15e7ecb010fcd2d7ebf629588a4022291da713ca7e20e126ed01455d812",
+    "width": 2880,
+    "height": 1800
+  },
+  "mfw/desk": {
+    "sha256": "62d4f4d6eacc7c551d226147912c7991ccd528a97dd08c33389c2e9974b1589b",
+    "width": 2880,
+    "height": 1800
+  },
+  "mfw/fleet": {
+    "sha256": "a5b56c098468474dd43c37a8c751688a8137b1937199c9d6839a24bee20557ae",
+    "width": 2880,
+    "height": 1800
+  },
+  "mfw/spend": {
+    "sha256": "03337752557bc9dda0405c6a70d68bac780283233c22d5d0193bf5e4f601c9e8",
+    "width": 2880,
+    "height": 1800
+  },
+  "mfw/task-definition": {
+    "sha256": "62c530c4b13fd8b8567fe373bdae903f316c5d60665c83f954c73fb1992a0a70",
+    "width": 2880,
+    "height": 1800
+  },
+  "mfw/task-review": {
+    "sha256": "5ea46c03f508915844afcec9c6b270f334473a31ebe0b0c5a8f3dfd92ffe9a97",
+    "width": 2880,
+    "height": 1800
+  },
+  "ntfs-reader/mft-record-anatomy": {
+    "sha256": "e0c1542d11942e11aaf70de506490bfc346a1ebc677d1b5b3b13ed39646890cc",
+    "width": 2400,
+    "height": 1550
+  },
+  "ntfs-reader/read-pipeline": {
+    "sha256": "95ef99ead6e584c77613b99771e2c40cb12dd5de134b067e331741df89020955",
+    "width": 2400,
+    "height": 1430
+  },
+  "ntfs-reader/usn-journal-flow": {
+    "sha256": "29c9ae0149dd1aaa29d1d6084e9d55c0fca28f672d85125605c79fd64141fd70",
+    "width": 2400,
+    "height": 1440
+  },
+  "obsidian/habit-tracker": {
+    "sha256": "be7dcfce09267a831fbd073ace673aa45ff41fe3dcd48d93a3660d11be8b0dd3",
+    "width": 415,
+    "height": 504
+  },
+  "obsidian/voice-journal": {
+    "sha256": "f6ee50ea274ef3717aeb7f40408a7cfd1af476b06c57c140bfcd2ea85a55e0f8",
+    "width": 1118,
+    "height": 1449
+  },
+  "orgonzola/attention": {
+    "sha256": "6214cab3ed68568155e42e40d83e7d8a02740e53f92bf2c9c96f9e99f6a7358d",
+    "width": 1544,
+    "height": 2064
+  },
+  "orgonzola/code-hotspots": {
+    "sha256": "b3c960caf94dd9a438874717f5becbe86895b97416631756a8fd1289fc198f91",
+    "width": 1544,
+    "height": 2064
+  },
+  "orgonzola/dashboard": {
+    "sha256": "30468cad2338a5b3a91273bfe420f85e536ebbfc8798346b977660f29e8529dd",
+    "width": 1544,
+    "height": 2064
+  },
+  "orgonzola/standup": {
+    "sha256": "8a5b8ed3037bf7d1c0385ba2045c2abeb733e39d32e71a3ebe0f8991b53565a2",
+    "width": 1544,
+    "height": 2064
+  },
+  "poot/capture-replay": {
+    "sha256": "1b66d87b1e07bb6944671592fd06acd5e7df73005aef878fd7292f560fa30ec5",
+    "width": 2400,
+    "height": 1270
+  },
+  "poot/compilation-pipeline": {
+    "sha256": "bf94b2922d1af6095590771a09b3155ab20026f4978378638ef75ab9aac814d5",
+    "width": 2400,
+    "height": 2350
+  },
+  "poot/model-tracing": {
+    "sha256": "45f4e7681e869052105e754d4406824e577b6bc7641968e607eb1bbc123ae187",
+    "width": 2400,
+    "height": 1470
+  },
+  "poot/rust-kernels": {
+    "sha256": "806bf3727f1376cdedd45465d259f021323a66f581238c1196cc184e848e2a50",
+    "width": 2400,
+    "height": 1374
+  },
+  "vuldir/architecture-layers": {
+    "sha256": "8bdc37da86b9e98cba8d570984149610e4e0b13d1484de83987d07fb73720de4",
+    "width": 2400,
+    "height": 1080
+  },
+  "vuldir/bindless-descriptors": {
+    "sha256": "4832a33632a7db1a461d93b781e71e33110fd61c931c409b21521d7d445f0d8c",
+    "width": 2400,
+    "height": 1135
+  },
+  "vuldir/frame-command-flow": {
+    "sha256": "68c2bfa1772ee06c17e9dc2dbfd86af07c0897c2ae53b6f4bd5abeb2dc63b40b",
+    "width": 2400,
+    "height": 1154
+  },
+  "vuldir/sample": {
+    "sha256": "d55b66c41b04e326003b68375489808574e0c232db03e03b6584c3c817ced198",
+    "width": 2048,
+    "height": 1280
+  }
+}
