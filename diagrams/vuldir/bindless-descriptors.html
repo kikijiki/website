@@ -1,0 +1,149 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+  <svg viewBox="0 0 1040 492" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bindless Descriptors" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+    <defs>
+      <pattern id="ht2" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="#dcd6c8"/>
+        <circle cx="2.5" cy="2.5" r="1.25" fill="#161616"/>
+      </pattern>
+      <pattern id="htIris2" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="#312e81"/>
+        <circle cx="2.5" cy="2.5" r="1.15" fill="#111111"/>
+      </pattern>
+      <pattern id="diagRed2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="6" height="6" fill="#fee2e2"/>
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#dc2626" stroke-width="1.5"/>
+      </pattern>
+      <marker id="arr2" viewBox="0 0 9 7" refX="8" refY="3.5" markerWidth="8" markerHeight="6.5" orient="auto">
+        <path d="M0 0L9 3.5L0 7z" fill="#161616"/>
+      </marker>
+    </defs>
+
+    <rect width="1040" height="492" fill="#f4efe4"/>
+
+    <g stroke="#161616" stroke-width="1" fill="none">
+      <circle cx="20" cy="20" r="5"/><line x1="12" y1="20" x2="28" y2="20"/><line x1="20" y1="12" x2="20" y2="28"/>
+      <circle cx="1020" cy="20" r="5"/><line x1="1012" y1="20" x2="1028" y2="20"/><line x1="1020" y1="12" x2="1020" y2="28"/>
+    </g>
+
+    <rect x="38" y="22" width="12" height="36" fill="#4f46e5"/>
+    <rect x="50" y="22" width="8" height="36" fill="#e11d48"/>
+    <rect x="58" y="22" width="6" height="36" fill="#0284c7"/>
+    <text x="74" y="40" fill="#161616" font-size="23" font-weight="800" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-0.4">BINDLESS DESCRIPTORS</text>
+    <text x="74" y="57" fill="#4a463f" font-size="12.5">Device-owned descriptor table, direct shader indexing, and deferred slot reuse</text>
+    <text x="996" y="42" fill="#161616" font-size="12" font-weight="700" text-anchor="end">PLATE II</text>
+
+    <text x="38" y="84" fill="#161616" font-size="13.5" font-weight="800" font-family="system-ui, -apple-system, sans-serif" letter-spacing="0.5">GLOBAL DESCRIPTOR TABLE</text>
+    <text x="996" y="84" fill="#4a463f" font-size="11.5" text-anchor="end">same logical indices on Vulkan &amp; DirectX 12</text>
+
+    <polygon points="224,96 232,104 232,246 46,246 38,238 224,238" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="224" y1="238" x2="232" y2="246" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="96" width="186" height="142" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <text x="54" y="122" fill="#161616" font-size="13.5" font-weight="700">Resource Views</text>
+    <line x1="38" y1="134" x2="224" y2="134" stroke="#161616" stroke-width="1.1"/>
+    <text x="54" y="160" fill="#4a463f" font-size="12.5">Buffers</text>
+    <text x="54" y="188" fill="#4a463f" font-size="12.5">Textures</text>
+    <text x="54" y="216" fill="#4a463f" font-size="12.5">Samplers</text>
+
+    <line x1="232" y1="167" x2="290" y2="167" stroke="#161616" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <text x="261" y="158" fill="#4a463f" font-size="11" text-anchor="middle">register</text>
+
+    <polygon points="750,96 758,104 758,246 302,246 294,238 750,238" fill="url(#htIris2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="750" y1="238" x2="758" y2="246" stroke="#161616" stroke-width="1.4"/>
+    <rect x="294" y="96" width="456" height="142" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <rect x="294" y="96" width="456" height="28" fill="#4338ca" stroke="#161616" stroke-width="1.6"/>
+    <text x="310" y="115" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0.7">DEVICE-OWNED HEAPS</text>
+    <text x="734" y="115" fill="#e0e7ff" font-size="11" text-anchor="end">stable integer indices</text>
+
+    <text x="312" y="144" fill="#4a463f" font-size="11">0</text>
+    <text x="380" y="144" fill="#4a463f" font-size="11">1</text>
+    <text x="448" y="144" fill="#dc2626" font-size="11" font-weight="700">2</text>
+    <text x="530" y="144" fill="#4a463f" font-size="11">3</text>
+    <text x="732" y="144" fill="#4a463f" font-size="11" text-anchor="end">N</text>
+
+    <g transform="translate(312,150)">
+      <rect x="0" y="0" width="68" height="38" fill="#ffffff" stroke="#161616" stroke-width="1.4"/>
+      <text x="34" y="24" fill="#161616" font-size="12.5" font-weight="700" text-anchor="middle">Buffer</text>
+      <rect x="68" y="0" width="68" height="38" fill="#ffffff" stroke="#161616" stroke-width="1.4"/>
+      <text x="102" y="24" fill="#161616" font-size="12.5" font-weight="700" text-anchor="middle">Tex</text>
+      <rect x="136" y="0" width="82" height="38" fill="url(#diagRed2)" stroke="#161616" stroke-width="1.4"/>
+      <rect x="142" y="9" width="70" height="20" fill="#fbf9f4" stroke="#dc2626" stroke-width="1"/>
+      <text x="177" y="23" fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle">retiring</text>
+      <rect x="218" y="0" width="68" height="38" fill="#ffffff" stroke="#161616" stroke-width="1.4"/>
+      <text x="252" y="24" fill="#161616" font-size="12.5" font-weight="700" text-anchor="middle">Tex</text>
+      <rect x="286" y="0" width="134" height="38" fill="#e9e3d5" stroke="#161616" stroke-width="1.4"/>
+      <text x="353" y="24" fill="#4a463f" font-size="12" text-anchor="middle">free list</text>
+    </g>
+    <text x="312" y="216" fill="#4a463f" font-size="12">Resources stay resident; no per-draw rebinding.</text>
+
+    <line x1="758" y1="167" x2="810" y2="167" stroke="#161616" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <text x="784" y="158" fill="#4a463f" font-size="11" text-anchor="middle">index</text>
+
+    <polygon points="996,96 1004,104 1004,246 822,246 814,238 996,238" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="238" x2="1004" y2="246" stroke="#161616" stroke-width="1.4"/>
+    <rect x="814" y="96" width="182" height="142" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <text x="830" y="122" fill="#161616" font-size="13.5" font-weight="700">Shaders</text>
+    <line x1="814" y1="134" x2="996" y2="134" stroke="#161616" stroke-width="1.1"/>
+    <text x="830" y="160" fill="#4a463f" font-size="12">Push constants</text>
+    <text x="830" y="182" fill="#4a463f" font-size="12">pass draw indices;</text>
+    <text x="830" y="212" fill="#4338ca" font-size="13.5" font-weight="700">table[index]</text>
+
+    <text x="38" y="280" fill="#161616" font-size="13.5" font-weight="800" font-family="system-ui, -apple-system, sans-serif" letter-spacing="0.5">DEFERRED SLOT REUSE</text>
+    <text x="996" y="280" fill="#4a463f" font-size="11.5" text-anchor="end">prevents overwriting descriptors still read by the GPU</text>
+
+    <polygon points="242,292 250,300 250,390 46,390 38,382 242,382" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="242" y1="382" x2="250" y2="390" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="292" width="204" height="90" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <text x="52" y="318" fill="#161616" font-size="13" font-weight="700">1. View destroyed</text>
+    <text x="52" y="344" fill="#4a463f" font-size="12">Resource view released</text>
+    <text x="52" y="364" fill="#4a463f" font-size="12">by the application</text>
+
+    <line x1="250" y1="337" x2="278" y2="337" stroke="#161616" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <polygon points="486,292 494,300 494,390 290,390 282,382 486,382" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="486" y1="382" x2="494" y2="390" stroke="#161616" stroke-width="1.4"/>
+    <rect x="282" y="292" width="204" height="90" fill="url(#diagRed2)" stroke="#161616" stroke-width="1.6"/>
+    <rect x="290" y="300" width="188" height="74" fill="#fbf9f4" stroke="#dc2626" stroke-width="1.1"/>
+    <text x="302" y="322" fill="#dc2626" font-size="13" font-weight="700">2. Slot held</text>
+    <text x="302" y="346" fill="#4a463f" font-size="12">Reserved while active</text>
+    <text x="302" y="364" fill="#4a463f" font-size="12">frames are in flight</text>
+
+    <line x1="494" y1="337" x2="522" y2="337" stroke="#161616" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <polygon points="730,292 738,300 738,390 534,390 526,382 730,382" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="730" y1="382" x2="738" y2="390" stroke="#161616" stroke-width="1.4"/>
+    <rect x="526" y="292" width="204" height="90" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <text x="540" y="318" fill="#161616" font-size="13" font-weight="700">3. Frames retire</text>
+    <text x="540" y="344" fill="#4a463f" font-size="12">In-flight GPU fences</text>
+    <text x="540" y="364" fill="#4a463f" font-size="12">finish execution</text>
+
+    <line x1="738" y1="337" x2="766" y2="337" stroke="#161616" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <polygon points="996,292 1004,300 1004,390 778,390 770,382 996,382" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="382" x2="1004" y2="390" stroke="#161616" stroke-width="1.4"/>
+    <rect x="770" y="292" width="226" height="90" fill="#e9e3d5" stroke="#161616" stroke-width="1.6"/>
+    <text x="784" y="318" fill="#161616" font-size="13" font-weight="700">4. Index recycled</text>
+    <text x="784" y="344" fill="#4a463f" font-size="12">Slot returned to the</text>
+    <text x="784" y="364" fill="#4a463f" font-size="12">heap free list</text>
+
+    <polygon points="498,416 506,424 506,466 46,466 38,458 498,458" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="498" y1="458" x2="506" y2="466" stroke="#161616" stroke-width="1.4"/>
+    <rect x="38" y="416" width="460" height="42" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <rect x="38" y="416" width="52" height="42" fill="#dc2626" stroke="#161616" stroke-width="1.6"/>
+    <text x="64" y="442" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">VK</text>
+    <text x="104" y="442" fill="#161616" font-size="12.5">Single update-after-bind descriptor set</text>
+
+    <polygon points="996,416 1004,424 1004,466 544,466 536,458 996,458" fill="url(#ht2)" stroke="#161616" stroke-width="1.4"/>
+    <line x1="996" y1="458" x2="1004" y2="466" stroke="#161616" stroke-width="1.4"/>
+    <rect x="536" y="416" width="460" height="42" fill="#fbf9f4" stroke="#161616" stroke-width="1.6"/>
+    <rect x="536" y="416" width="58" height="42" fill="#0284c7" stroke="#161616" stroke-width="1.6"/>
+    <text x="565" y="442" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">DX12</text>
+    <text x="608" y="442" fill="#161616" font-size="12.5">Shader-visible resource &amp; sampler heaps</text>
+  </svg>
+</main>
