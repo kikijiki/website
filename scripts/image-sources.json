@@ -1,0 +1,30 @@
+{
+  "mfw": {
+    "dir": "../mfw/docs/screenshots",
+    "files": {
+      "desk": "desk-light-1440x900.png",
+      "task-definition": "task-definition-light-1440x900.png",
+      "desk-run": "desk-run-light-1440x900.png",
+      "task-review": "task-review-light-1440x900.png",
+      "spend": "spend-light-1440x900.png",
+      "fleet": "fleet-light-1440x900.png"
+    }
+  },
+  "poot": {
+    "dir": "../poot/website/static/img/architecture",
+    "files": {
+      "compilation-pipeline": "compilation-pipeline.png",
+      "model-tracing": "model-tracing.png",
+      "rust-kernels": "rust-kernels.png",
+      "capture-replay": "capture-replay.png"
+    }
+  },
+  "vuldir": {
+    "dir": "../vuldir/docs/images",
+    "files": {
+      "architecture-layers": "architecture-layers.png",
+      "bindless-descriptors": "bindless-descriptors.png",
+      "frame-command-flow": "frame-command-flow.png"
+    }
+  }
+}
