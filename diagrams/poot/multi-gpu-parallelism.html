@@ -1,0 +1,135 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Multi-GPU placement: Placement::Auto selecting tensor or pipeline parallelism">
+  <title>Multi-GPU placement</title>
+  <desc>Multi-GPU placement: Placement::Auto selecting tensor or pipeline parallelism</desc>
+  <style>
+    text { font-family: "DejaVu Sans Mono", monospace; fill: #111111; }
+    .bg { fill: #241c2b; }
+    .box { stroke: #111111; stroke-width: 3; filter: drop-shadow(5px 5px 0 #0b080f); }
+    .region { fill: #1c1522; stroke: #483a56; stroke-width: 2; stroke-dasharray: 6 6; }
+    .neutral { fill: #ffffff; }
+    .core { fill: #9be7ff; }
+    .hw { fill: #ffe066; }
+    .link { stroke: #e6dce0; stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+    .head { fill: #e6dce0; }
+    .title { font-size: 24px; font-weight: 700; fill: #f3eaf0; }
+    .sub { font-size: 14px; fill: #cdbfcb; }
+    .label { font-size: 15px; font-weight: 700; fill: #f3eaf0; }
+    .rank-lbl { font-size: 12.5px; font-weight: 700; fill: #cdbfcb; text-anchor: middle; letter-spacing: 0.8px; }
+    .note { font-size: 12px; fill: #cdbfcb; }
+    .h { font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+    .hl { font-size: 14.5px; font-weight: 700; }
+    .d { font-size: 12px; fill: #222222; text-anchor: middle; }
+    .dl { font-size: 12px; fill: #222222; }
+    .tag { font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 11 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" orient="auto">
+      <path d="M0 0 L11 5 L0 10 Z" class="head"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="800"/>
+  <text class="title" x="40" y="50">Multi-GPU placement</text>
+  <text class="sub" x="40" y="78">Placement::Auto selecting tensor or pipeline parallelism</text>
+
+  <!-- Region frames -->
+  <rect class="region" x="40" y="248" width="544" height="520" rx="12"/>
+  <rect class="region" x="616" y="248" width="544" height="520" rx="12"/>
+
+  <!-- Orthogonal connectors -->
+  <g class="link">
+    <path d="M600 188 V214"/>
+    <path d="M312 214 H888"/>
+    <path d="M312 214 V238" marker-end="url(#arrow)"/>
+    <path d="M888 214 V238" marker-end="url(#arrow)"/>
+
+    <path d="M180 402 V426" marker-end="url(#arrow)"/>
+    <path d="M444 402 V426" marker-end="url(#arrow)"/>
+    <path d="M180 498 V522" marker-end="url(#arrow)"/>
+    <path d="M444 498 V522" marker-end="url(#arrow)"/>
+    <path d="M180 596 V620" marker-end="url(#arrow)"/>
+    <path d="M444 596 V620" marker-end="url(#arrow)"/>
+
+    <path d="M888 434 V462" marker-end="url(#arrow)"/>
+    <path d="M888 536 V564" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Top Selector: Placement::Auto (core #9be7ff) -->
+  <rect class="box core" x="190" y="108" width="820" height="80" rx="10"/>
+  <text class="h" x="600" y="135">Placement::Auto (poot-llm::driver::placement)</text>
+  <text class="d" x="600" y="156">traces 1-token decode graph | checks P2P clique, VRAM bounds &amp; LinkCost</text>
+  <text class="d" x="600" y="175">compares T_tensor (sharded stream + collectives) vs T_pipeline (stage stream + boundary hop)</text>
+
+  <text class="note" x="326" y="232">P2P clique &amp; T_tensor &lt;= T_pipeline</text>
+  <text class="note" x="874" y="232" text-anchor="end">non-P2P link or lower hop cost</text>
+
+  <!-- LEFT PANEL: Tensor Parallelism -->
+  <text class="label" x="62" y="280">Tensor Parallelism</text>
+  <rect class="box core" x="380" y="260" width="184" height="28" rx="8"/>
+  <text class="tag" x="472" y="278">ShardRule::MegatronMoe</text>
+
+  <text class="rank-lbl" x="180" y="314">RANK 0 | GPU 0</text>
+  <text class="rank-lbl" x="444" y="314">RANK 1 | GPU 1</text>
+
+  <rect class="box neutral" x="60" y="328" width="240" height="74" rx="10"/>
+  <text class="h" x="180" y="352">Column-parallel [0..N/2]</text>
+  <text class="d" x="180" y="372">Q/K/V | MLA-up | gate/up</text>
+  <text class="d" x="180" y="390">routed MoE expert slice</text>
+
+  <rect class="box neutral" x="324" y="328" width="240" height="74" rx="10"/>
+  <text class="h" x="444" y="352">Column-parallel [N/2..N]</text>
+  <text class="d" x="444" y="372">Q/K/V | MLA-up | gate/up</text>
+  <text class="d" x="444" y="390">routed MoE expert slice</text>
+
+  <rect class="box neutral" x="60" y="436" width="240" height="62" rx="10"/>
+  <text class="h" x="180" y="461">Row-parallel [0..K/2]</text>
+  <text class="d" x="180" y="482">Attn O &amp; FFN/MoE down -&gt; p0</text>
+
+  <rect class="box neutral" x="324" y="436" width="240" height="62" rx="10"/>
+  <text class="h" x="444" y="461">Row-parallel [K/2..K]</text>
+  <text class="d" x="444" y="482">Attn O &amp; FFN/MoE down -&gt; p1</text>
+
+  <rect class="box hw" x="60" y="532" width="504" height="64" rx="10"/>
+  <text class="h" x="312" y="558">CUDA P2P AllReduce(Sum) / AllGather</text>
+  <text class="d" x="312" y="580">1-hop P2P copy (W=2) or 2(W-1) ring reduce (W&gt;2)</text>
+
+  <rect class="box neutral" x="60" y="630" width="504" height="58" rx="10"/>
+  <text class="h" x="312" y="655">Replicated Whole: RMSNorm | RoPE | router | sampler</text>
+  <text class="d" x="312" y="675">each rank replays its captured CUDA Graph stages</text>
+
+  <text class="note" x="62" y="724">Splits weight reads and paged KV cache 1/W per rank</text>
+  <text class="note" x="62" y="744">across direct P2P links.</text>
+
+  <!-- RIGHT PANEL: Pipeline Parallelism -->
+  <text class="label" x="638" y="280">Pipeline Parallelism</text>
+  <rect class="box core" x="962" y="260" width="178" height="28" rx="8"/>
+  <text class="tag" x="1051" y="278">balance_layers DP cut</text>
+
+  <rect class="box neutral" x="636" y="328" width="504" height="106" rx="10"/>
+  <text class="hl" x="658" y="356">Stage 0 | GPU 0 (or Worker Peer 0)</text>
+  <text class="dl" x="658" y="379">Token Embedding + Transformer Layers 0 .. k</text>
+  <text class="dl" x="658" y="399">holds Stage 0 paged KV cache &amp; captured graph</text>
+  <text class="dl" x="658" y="419">exports cut activation BoundaryId at layer k</text>
+
+  <rect class="box hw" x="636" y="472" width="504" height="64" rx="10"/>
+  <text class="h" x="888" y="498">1 Boundary Activation Hop per Step</text>
+  <text class="d" x="888" y="520">Route::Peer | pinned Route::HostStaged | --peers TCP / RDMA</text>
+
+  <rect class="box neutral" x="636" y="574" width="504" height="114" rx="10"/>
+  <text class="hl" x="658" y="602">Stage 1 | GPU 1 (or Worker Peer 1)</text>
+  <text class="dl" x="658" y="625">Transformer Layers k+1 .. L-1 + FinalNorm + LM Head (+ MTP)</text>
+  <text class="dl" x="658" y="646">holds Stage 1 paged KV cache &amp; captured graph</text>
+  <text class="dl" x="658" y="667">runs device-side sampler -&gt; next token ID</text>
+
+  <text class="note" x="638" y="724">1 boundary transfer per step instead of 2L collectives;</text>
+  <text class="note" x="638" y="744">partitions layers across PCIe GPUs or remote worker nodes.</text>
+</svg>
+</main>

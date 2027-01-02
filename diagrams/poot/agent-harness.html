@@ -1,0 +1,124 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-label="Agent harness architecture: shared poot-harness crate behind poot-agent and poot-serve">
+  <title>Agent harness architecture</title>
+  <desc>Agent harness architecture: shared poot-harness crate behind poot-agent and poot-serve</desc>
+  <style>
+    text { font-family: "DejaVu Sans Mono", monospace; fill: #111111; }
+    .bg { fill: #241c2b; }
+    .box { stroke: #111111; stroke-width: 3; filter: drop-shadow(5px 5px 0 #0b080f); }
+    .region { fill: #1c1522; stroke: #483a56; stroke-width: 2.5; }
+    .sub-region { fill: #241c2b; stroke: #483a56; stroke-width: 2; stroke-dasharray: 6 6; }
+    .neutral { fill: #ffffff; }
+    .core { fill: #9be7ff; }
+    .hw { fill: #ffe066; }
+    .link { stroke: #e6dce0; stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+    .head { fill: #e6dce0; }
+    .title { font-size: 24px; font-weight: 700; fill: #f3eaf0; }
+    .sub { font-size: 14px; fill: #cdbfcb; }
+    .label { font-size: 15px; font-weight: 700; fill: #f3eaf0; }
+    .kicker { font-size: 12.5px; font-weight: 700; fill: #cdbfcb; letter-spacing: 0.8px; }
+    .note { font-size: 12px; fill: #cdbfcb; }
+    .h { font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+    .d { font-size: 12px; fill: #222222; text-anchor: middle; }
+    .tag { font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 11 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" orient="auto">
+      <path d="M0 0 L11 5 L0 10 Z" class="head"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="790"/>
+  <text class="title" x="40" y="50">Agent harness architecture</text>
+  <text class="sub" x="40" y="78">Shared poot-harness crate behind poot-agent and poot-serve</text>
+
+  <!-- Shared poot-harness outer region -->
+  <rect class="region" x="40" y="244" width="1120" height="362" rx="12"/>
+  <text class="label" x="64" y="276">poot-harness: turn supervision, tree sessions, and permission policy</text>
+  <rect class="box core" x="866" y="256" width="270" height="28" rx="8"/>
+  <text class="tag" x="1001" y="274">ReadOnly | Prompt | Autonomous</text>
+
+  <!-- Orthogonal connectors -->
+  <g class="link">
+    <path d="M308 198 V234" marker-end="url(#arrow)"/>
+    <path d="M892 198 V234" marker-end="url(#arrow)"/>
+    <path d="M308 606 V638" marker-end="url(#arrow)"/>
+    <path d="M892 606 V638" marker-end="url(#arrow)"/>
+  </g>
+
+  <text class="note" x="324" y="225">in-process observer</text>
+  <text class="note" x="876" y="225" text-anchor="end">HTTP + replayable SSE (?after=seq)</text>
+
+  <!-- Row 1: Two Client Frontends (neutral #ffffff) -->
+  <rect class="box neutral" x="40" y="110" width="536" height="88" rx="10"/>
+  <text class="h" x="308" y="138">poot-agent (CLI &amp; raw-mode TUI)</text>
+  <text class="d" x="308" y="160">crossterm editor | @file completion | inline diffs</text>
+  <text class="d" x="308" y="179">terminal approvals &amp; headless exec --json</text>
+
+  <rect class="box neutral" x="624" y="110" width="536" height="88" rx="10"/>
+  <text class="h" x="892" y="138">poot-serve Web UI (/v1/agent/*)</text>
+  <text class="d" x="892" y="160">single-file bundle | Shiki intraline diffs | @file picker</text>
+  <text class="d" x="892" y="179">file browser | Context/KV Inspector | IndexedDB chats</text>
+
+  <!-- Inner Row A: 3 shared runtime components (core #9be7ff) -->
+  <rect class="box core" x="64" y="298" width="340" height="98" rx="10"/>
+  <text class="h" x="234" y="324">TurnSupervisor &amp; SessionEventRing</text>
+  <text class="d" x="234" y="346">socket-decoupled background turns</text>
+  <text class="d" x="234" y="365">sequenced SSE replay | ApprovalBroker</text>
+  <text class="d" x="234" y="384">QuestionBroker for clarifying prompts</text>
+
+  <rect class="box core" x="430" y="298" width="340" height="98" rx="10"/>
+  <text class="h" x="600" y="324">Tree SessionStore &amp; Ledger</text>
+  <text class="d" x="600" y="346">.poot/agent_sessions/ JSONL catalog</text>
+  <text class="d" x="600" y="365">/fork | per-turn /undo + disk revert</text>
+  <text class="d" x="600" y="384">turn-safe compaction | KV-prefix meter</text>
+
+  <rect class="box core" x="796" y="298" width="340" height="98" rx="10"/>
+  <text class="h" x="966" y="324">Rules, Skills &amp; Subagents</text>
+  <text class="d" x="966" y="346">hierarchical AGENTS.md workspace rules</text>
+  <text class="d" x="966" y="365">on-demand SKILL.md skill loader</text>
+  <text class="d" x="966" y="384">SubagentRunner + SharedFindingsBoard</text>
+
+  <!-- Inner Row B: ToolRegistry sub-region (neutral #ffffff) -->
+  <rect class="sub-region" x="64" y="416" width="1072" height="168" rx="10"/>
+  <text class="kicker" x="84" y="442">TOOLREGISTRY (LEXICOGRAPHICALLY ORDERED)</text>
+
+  <rect class="box neutral" x="84" y="458" width="330" height="106" rx="10"/>
+  <text class="h" x="249" y="484">File &amp; Shell Tools</text>
+  <text class="d" x="249" y="507">read_file | edit_file | write_file</text>
+  <text class="d" x="249" y="527">glob_files | grep_search</text>
+  <text class="d" x="249" y="547">run_shell (timeout &amp; byte caps)</text>
+
+  <rect class="box neutral" x="435" y="458" width="330" height="106" rx="10"/>
+  <text class="h" x="600" y="484">Interactive &amp; RAG Tools</text>
+  <text class="d" x="600" y="507">update_plan | present_visual | ask_user</text>
+  <text class="d" x="600" y="527">delegate_subagent | findings_board</text>
+  <text class="d" x="600" y="547">knowledge_search (.pootkb BM25 + RRF)</text>
+
+  <rect class="box neutral" x="786" y="458" width="330" height="106" rx="10"/>
+  <text class="h" x="951" y="484">MCP &amp; Media Tools</text>
+  <text class="d" x="951" y="507">McpHub (MCP 2025-06-18 client)</text>
+  <text class="d" x="951" y="527">stdio &amp; Streamable HTTP transports</text>
+  <text class="d" x="951" y="547">image_generate | audio TTS / ASR</text>
+
+  <!-- Row 3: Execution & Containment Boundaries (hw #ffe066) -->
+  <rect class="box hw" x="40" y="648" width="536" height="110" rx="10"/>
+  <text class="h" x="308" y="676">WorkspaceSandbox &amp; opt-in bwrap</text>
+  <text class="d" x="308" y="699">canonical path &amp; symlink confinement</text>
+  <text class="d" x="308" y="719">bubblewrap mount / PID / IPC / UTS + --unshare-net</text>
+  <text class="d" x="308" y="739">scrubbed env vars &amp; isolated temp dirs</text>
+
+  <rect class="box hw" x="624" y="648" width="536" height="110" rx="10"/>
+  <text class="h" x="892" y="676">AgentModelClient -&gt; poot-llm Engine</text>
+  <text class="d" x="892" y="699">InProcessModelClient or OpenAI / Anthropic HTTP</text>
+  <text class="d" x="892" y="719">static prefix digest for paged-KV prefix reuse</text>
+  <text class="d" x="892" y="739">shared ModelRouter with Chat &amp; Studios</text>
+</svg>
+</main>

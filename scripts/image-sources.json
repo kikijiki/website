@@ -1,6 +1,6 @@
 {
-  "mfw": {
-    "dir": "../mfw/docs/screenshots",
+  "chilldesk": {
+    "dir": "../chilldesk/docs/screenshots",
     "files": {
       "desk": "desk-light-1440x900.png",
       "task-definition": "task-definition-light-1440x900.png",
@@ -10,15 +10,37 @@
       "fleet": "fleet-light-1440x900.png"
     }
   },
+  "mente": {
+    "dir": "../mente/website/static/img/screenshots",
+    "files": {
+      "brain-3d": "brain-3d.png",
+      "brain-2d": "brain-2d.png",
+      "ep3-survival": "ep3-survival.png",
+      "ep1-thruster": "ep1-thruster.png",
+      "ep2-monopod": "ep2-monopod.png",
+      "ea3-dvs": "ea3-dvs.png",
+      "experiments": "experiments.png"
+    }
+  },
   "poot": {
     "dir": "../poot/website/static/img",
     "files": {
       "chat-overview": "webui/chat-overview.png",
       "agent-workbench": "webui/agent-workbench.png",
       "compilation-pipeline": "architecture/compilation-pipeline.png",
-      "model-tracing": "architecture/model-tracing.png",
-      "rust-kernels": "architecture/rust-kernels.png",
-      "capture-replay": "architecture/capture-replay.png"
+      "graph-fusion": "architecture/graph-fusion.png",
+      "capture-replay": "architecture/capture-replay.png",
+      "multi-gpu-parallelism": "architecture/multi-gpu-parallelism.png",
+      "agent-harness": "architecture/agent-harness.png"
+    }
+  },
+  "rekkya": {
+    "dir": "../rekkya/website/static/img/screenshots",
+    "files": {
+      "listen": "listen.png",
+      "listen-voice-focus": "listen-voice-focus.png",
+      "live-text": "live-text.png",
+      "settings": "settings.png"
     }
   },
   "vuldir": {

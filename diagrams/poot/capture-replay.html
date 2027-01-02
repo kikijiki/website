@@ -1,23 +1,118 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><main id="d"><h1>Record once, replay every token</h1><p class="sub">One fixed-shape decode graph. Each backend replays it its own way.</p><svg viewBox="0 0 1120 470"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="arrow" d="M0,0 L10,5 L0,10z"/></marker></defs>
-<text class="dim" x="0" y="20">changes per step, stable address (plus SeqLen, SlotMap, ...)</text>
-<rect class="box blue" x="0" y="40" width="230" height="56" rx="10"/><text x="115" y="74" text-anchor="middle">Slot::Token</text>
-<rect class="box blue" x="0" y="118" width="230" height="56" rx="10"/><text x="115" y="152" text-anchor="middle">Slot::Pos</text>
-<rect class="box blue" x="0" y="196" width="230" height="56" rx="10"/><text x="115" y="230" text-anchor="middle">Slot::Mask [cap]</text>
-<path class="edge" d="M230 68 L300 110" marker-end="url(#a)"/><path class="edge" d="M230 146 L300 146" marker-end="url(#a)"/><path class="edge" d="M230 224 L300 182" marker-end="url(#a)"/>
-<rect class="box teal" x="305" y="40" width="300" height="212" rx="14" style="stroke-width:2.5"/>
-<text class="title teal" x="455" y="100" text-anchor="middle">captured decode</text>
-<text x="455" y="140" text-anchor="middle">fixed-capacity KV</text>
-<text x="455" y="164" text-anchor="middle">causal mask</text>
-<text class="dim" x="455" y="206" text-anchor="middle">same shape every token</text>
-<path class="edge" d="M605 146 L660 68" marker-end="url(#a)"/><path class="edge" d="M605 146 L660 146" marker-end="url(#a)"/><path class="edge" d="M605 146 L660 224" marker-end="url(#a)"/>
-<rect class="box amber" x="665" y="40" width="455" height="56" rx="10"/><text class="title amber" x="685" y="64">PTX</text><text x="685" y="86" class="dim">CUDA graph: cuGraphLaunch, one call</text>
-<rect class="box violet" x="665" y="118" width="455" height="56" rx="10"/><text class="title violet" x="685" y="142">wgpu</text><text x="685" y="164" class="dim">cached pipelines, re-encode, one submit</text>
-<rect class="box rose" x="665" y="196" width="455" height="56" rx="10"/><text class="title rose" x="685" y="220">ROCm</text><text x="685" y="242" class="dim">recorded HSA AQL packets, resubmitted</text>
-<text class="dim" x="0" y="320">host driver calls per token</text>
-<text x="0" y="374">naive</text>
-<rect class="fill-rose" x="200" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="230" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="260" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="290" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="320" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="350" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="380" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="410" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="440" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="470" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="500" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="530" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="560" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="590" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="620" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="650" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="680" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="710" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="740" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="770" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="800" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="830" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="860" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="890" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="920" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="950" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="980" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="1010" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="1040" y="350" width="22" height="36" rx="4"/><rect class="fill-rose" x="1070" y="350" width="22" height="36" rx="4"/>
-<text class="dim" x="200" y="410">one call per dispatch, 2-10 us each</text>
-<text x="0" y="454" class="teal">captured</text>
-<rect class="fill-teal" x="200" y="428" width="22" height="36" rx="4"/>
-<text class="dim" x="236" y="452">one host call per token</text>
-</svg></main>
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-label="Decode capture and replay: fixed-address slot inputs feeding a captured decode step across PTX, ROCm, raw Vulkan, and wgpu">
+  <title>Decode capture and replay</title>
+  <desc>Decode capture and replay: fixed-address slot inputs feeding a captured decode step across PTX, ROCm, raw Vulkan, and wgpu</desc>
+  <style>
+    text { font-family: "DejaVu Sans Mono", monospace; fill: #111111; }
+    .bg { fill: #241c2b; }
+    .box { stroke: #111111; stroke-width: 3; filter: drop-shadow(5px 5px 0 #0b080f); }
+    .tick { stroke: #111111; stroke-width: 2.5; filter: drop-shadow(3px 3px 0 #0b080f); }
+    .div { stroke: #483a56; stroke-width: 2; stroke-dasharray: 6 6; }
+    .neutral { fill: #ffffff; }
+    .core { fill: #9be7ff; }
+    .hw { fill: #ffe066; }
+    .waste { fill: #ffb3c7; }
+    .link { stroke: #e6dce0; stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+    .head { fill: #e6dce0; }
+    .title { font-size: 24px; font-weight: 700; fill: #f3eaf0; }
+    .sub { font-size: 14px; fill: #cdbfcb; }
+    .label { font-size: 14px; font-weight: 700; fill: #f3eaf0; }
+    .row-lbl { font-size: 15px; font-weight: 700; fill: #f3eaf0; }
+    .row-core { font-size: 15px; font-weight: 700; fill: #9be7ff; }
+    .note { font-size: 12px; fill: #cdbfcb; }
+    .h { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .hl { font-size: 15px; font-weight: 700; }
+    .d { font-size: 12px; fill: #222222; text-anchor: middle; }
+    .dl { font-size: 12px; fill: #222222; }
+    .m { font-size: 14px; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 11 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" orient="auto">
+      <path d="M0 0 L11 5 L0 10 Z" class="head"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="650"/>
+  <text class="title" x="40" y="50">Decode capture and replay</text>
+  <text class="sub" x="40" y="78">Fixed-address slot inputs feeding a captured decode step</text>
+
+  <text class="label" x="40" y="122">Per-step slot inputs</text>
+  <text class="label" x="352" y="122">Captured entry program</text>
+  <text class="label" x="704" y="122">Backend replay (Engine&lt;D&gt;)</text>
+
+  <!-- Orthogonal connectors -->
+  <g class="link">
+    <path d="M280 174 H316 V216 H342" marker-end="url(#arrow)"/>
+    <path d="M280 260 H342" marker-end="url(#arrow)"/>
+    <path d="M280 346 H316 V304 H342" marker-end="url(#arrow)"/>
+
+    <path d="M636 280 H670"/>
+    <path d="M670 171 V390"/>
+    <path d="M670 171 H694" marker-end="url(#arrow)"/>
+    <path d="M670 244 H694" marker-end="url(#arrow)"/>
+    <path d="M670 317 H694" marker-end="url(#arrow)"/>
+    <path d="M670 390 H694" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Left: 3 Slot cards (neutral #ffffff) -->
+  <rect class="box neutral" x="40" y="142" width="240" height="64" rx="10"/>
+  <text class="h" x="160" y="170">Slot::Token</text>
+  <text class="d" x="160" y="190">current token IDs</text>
+
+  <rect class="box neutral" x="40" y="228" width="240" height="64" rx="10"/>
+  <text class="h" x="160" y="256">Slot::Pos</text>
+  <text class="d" x="160" y="276">sequence positions</text>
+
+  <rect class="box neutral" x="40" y="314" width="240" height="64" rx="10"/>
+  <text class="h" x="160" y="342">Slot::WriteMap</text>
+  <text class="d" x="160" y="362">paged KV block slots</text>
+
+  <!-- Center: Captured decode step (core #9be7ff) -->
+  <rect class="box core" x="352" y="142" width="284" height="276" rx="12"/>
+  <text class="h" x="494" y="182">Captured decode step</text>
+  <text class="m" x="494" y="222">paged KV cache homes</text>
+  <text class="m" x="494" y="248">arena activation buffers</text>
+  <text class="m" x="494" y="274">fused layer dispatches</text>
+  <text class="m" x="494" y="300">device-side sampler</text>
+  <text class="d" x="494" y="352">fixed shapes &amp; byte offsets</text>
+  <text class="d" x="494" y="374">recorded on first step()</text>
+
+  <!-- Right: 4 Backend Replay cards (hw #ffe066) -->
+  <rect class="box hw" x="704" y="142" width="456" height="58" rx="10"/>
+  <text class="hl" x="724" y="167">PTX | NVIDIA</text>
+  <text class="dl" x="724" y="187">CUDA Graph capture -&gt; cuGraphLaunch</text>
+
+  <rect class="box hw" x="704" y="215" width="456" height="58" rx="10"/>
+  <text class="hl" x="724" y="240">ROCm | AMD</text>
+  <text class="dl" x="724" y="260">recorded HSA AQL packets -&gt; queue doorbell</text>
+
+  <rect class="box hw" x="704" y="288" width="456" height="58" rx="10"/>
+  <text class="hl" x="724" y="313">Raw Vulkan | ash</text>
+  <text class="dl" x="724" y="333">recorded CommandBuffer -&gt; queue submit</text>
+
+  <rect class="box hw" x="704" y="361" width="456" height="58" rx="10"/>
+  <text class="hl" x="724" y="386">Portable | wgpu</text>
+  <text class="dl" x="724" y="406">cached pipelines &amp; bind groups -&gt; queue.submit()</text>
+
+  <!-- Bottom host submission comparison -->
+  <line class="div" x1="40" y1="454" x2="1160" y2="454"/>
+  <text class="label" x="40" y="484">Host driver calls per token</text>
+
+  <text class="row-lbl" x="40" y="530">Eager dispatch</text>
+  <g class="tick waste">
+    <rect x="230" y="506" width="22" height="34" rx="5"/><rect x="262" y="506" width="22" height="34" rx="5"/><rect x="294" y="506" width="22" height="34" rx="5"/><rect x="326" y="506" width="22" height="34" rx="5"/><rect x="358" y="506" width="22" height="34" rx="5"/><rect x="390" y="506" width="22" height="34" rx="5"/><rect x="422" y="506" width="22" height="34" rx="5"/><rect x="454" y="506" width="22" height="34" rx="5"/><rect x="486" y="506" width="22" height="34" rx="5"/><rect x="518" y="506" width="22" height="34" rx="5"/><rect x="550" y="506" width="22" height="34" rx="5"/><rect x="582" y="506" width="22" height="34" rx="5"/><rect x="614" y="506" width="22" height="34" rx="5"/><rect x="646" y="506" width="22" height="34" rx="5"/><rect x="678" y="506" width="22" height="34" rx="5"/><rect x="710" y="506" width="22" height="34" rx="5"/><rect x="742" y="506" width="22" height="34" rx="5"/><rect x="774" y="506" width="22" height="34" rx="5"/><rect x="806" y="506" width="22" height="34" rx="5"/><rect x="838" y="506" width="22" height="34" rx="5"/><rect x="870" y="506" width="22" height="34" rx="5"/><rect x="902" y="506" width="22" height="34" rx="5"/><rect x="934" y="506" width="22" height="34" rx="5"/><rect x="966" y="506" width="22" height="34" rx="5"/><rect x="998" y="506" width="22" height="34" rx="5"/><rect x="1030" y="506" width="22" height="34" rx="5"/><rect x="1062" y="506" width="22" height="34" rx="5"/><rect x="1094" y="506" width="22" height="34" rx="5"/><rect x="1126" y="506" width="22" height="34" rx="5"/>
+  </g>
+  <text class="note" x="230" y="562">1 driver call per dispatch (2-10 us host overhead each)</text>
+
+  <text class="row-core" x="40" y="610">Captured replay</text>
+  <rect class="tick core" x="230" y="586" width="22" height="34" rx="5"/>
+  <text class="note" x="268" y="608">1 submission per token (or N steps via step_chain)</text>
+</svg>
+</main>

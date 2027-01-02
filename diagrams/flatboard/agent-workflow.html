@@ -1,0 +1,136 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+  <svg viewBox="0 0 1200 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent CLI and skill workflow from discovery and lease claiming to atomic updates, rule checks, and single-doc git commits">
+    <style>
+      text { font-family: 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1c1b18; }
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .muted { fill: #5c5952; }
+      .teal { fill: #1b6660; }
+      .amber { fill: #946218; }
+      .green { fill: #2f6b4f; }
+      .coral { fill: #ad3b2d; }
+      .bold { font-weight: 700; }
+    </style>
+    <defs>
+      <marker id="wf-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#1b6660" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Warm index-card paper background -->
+    <rect width="1200" height="636" fill="#faf9f5"/>
+
+    <!-- Header -->
+    <text x="44" y="54" font-size="26" class="sans bold">Lock-safe claiming, structured edits, and one-pass checks</text>
+    <text x="44" y="78" font-size="14" class="sans muted">Coding agents update the board through JSON CLI commands and the bundled flatboard skill instead of editing frontmatter directly.</text>
+    <line x1="44" y1="96" x2="1156" y2="96" stroke="#1c1b18" stroke-width="1.6"/>
+
+    <g transform="translate(0, -24)">
+
+    <!-- Top 4-step pipeline -->
+    <!-- Step 1 -->
+    <rect x="44" y="148" width="252" height="148" rx="8" fill="#f2f0e9" stroke="#1b6660" stroke-width="1.5"/>
+    <text x="62" y="175" font-size="12" class="bold teal">01 · PLAN</text>
+    <text x="62" y="201" font-size="14.5" class="sans bold">Pick conflict-free work</text>
+    <rect x="60" y="216" width="220" height="30" rx="5" fill="#faf9f5" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="72" y="236" font-size="12">$ flatboard plan --json</text>
+    <text x="62" y="274" font-size="12" class="sans muted">Reads schema, DAG &amp; owns</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M296 222 H328" fill="none" stroke="#1b6660" stroke-width="1.8" marker-end="url(#wf-arr)"/>
+
+    <!-- Step 2 -->
+    <rect x="332" y="148" width="252" height="148" rx="8" fill="#f2f0e9" stroke="#1b6660" stroke-width="1.5"/>
+    <text x="350" y="175" font-size="12" class="bold amber">02 · CLAIM</text>
+    <text x="350" y="201" font-size="14.5" class="sans bold">Acquire timed lease</text>
+    <rect x="348" y="216" width="220" height="30" rx="5" fill="#faf9f5" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="360" y="236" font-size="12">$ flatboard claim APP-12</text>
+    <text x="350" y="274" font-size="12" class="sans muted">Per-doc OS lock + TTL lease</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M584 222 H616" fill="none" stroke="#1b6660" stroke-width="1.8" marker-end="url(#wf-arr)"/>
+
+    <!-- Step 3 -->
+    <rect x="620" y="148" width="252" height="148" rx="8" fill="#f2f0e9" stroke="#1b6660" stroke-width="1.5"/>
+    <text x="638" y="175" font-size="12" class="bold teal">03 · UPDATE</text>
+    <text x="638" y="201" font-size="14.5" class="sans bold">Record progress safely</text>
+    <rect x="636" y="216" width="220" height="30" rx="5" fill="#faf9f5" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="648" y="236" font-size="12">$ flatboard checklist ...</text>
+    <text x="638" y="274" font-size="12" class="sans muted">Checks rev, bumps atomically</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <path d="M872 222 H904" fill="none" stroke="#1b6660" stroke-width="1.8" marker-end="url(#wf-arr)"/>
+
+    <!-- Step 4 -->
+    <rect x="908" y="148" width="248" height="148" rx="8" fill="#f2f0e9" stroke="#2f6b4f" stroke-width="1.5"/>
+    <text x="926" y="175" font-size="12" class="bold green">04 · VERIFY &amp; CLOSE</text>
+    <text x="926" y="201" font-size="14.5" class="sans bold">Gate &amp; commit doc</text>
+    <rect x="924" y="216" width="216" height="30" rx="5" fill="#faf9f5" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="936" y="236" font-size="12">$ flatboard check &amp;&amp; done</text>
+    <text x="926" y="274" font-size="12" class="sans muted">--commit stages only the card</text>
+
+    <!-- Bottom Left: Resulting git diff -->
+    <rect x="44" y="328" width="540" height="304" rx="8" fill="#faf9f5" stroke="#1c1b18" stroke-width="1.5"/>
+    <rect x="44" y="328" width="540" height="40" rx="8" fill="#f2f0e9"/>
+    <rect x="44" y="358" width="540" height="10" fill="#f2f0e9"/>
+    <line x1="44" y1="368" x2="584" y2="368" stroke="#ddd9ce" stroke-width="1.2"/>
+    <text x="64" y="353" font-size="13.5" class="bold">cli mutations -&gt; git diff</text>
+    <text x="564" y="353" font-size="12" text-anchor="end" class="muted">locked per document</text>
+
+    <text x="64" y="396" font-size="12.5"><tspan class="teal bold">$</tspan> flatboard checklist APP-12 acceptance done c3</text>
+    <text x="64" y="418" font-size="12.5"><tspan class="teal bold">$</tspan> flatboard note APP-12 "Added concurrent refresh test"</text>
+    <text x="64" y="440" font-size="12.5"><tspan class="teal bold">$</tspan> flatboard done APP-12 --commit</text>
+
+    <line x1="64" y1="458" x2="564" y2="458" stroke="#ddd9ce" stroke-width="1.2"/>
+
+    <text x="64" y="484" font-size="12.5" class="coral">- rev: 4</text>
+    <text x="64" y="505" font-size="12.5" class="green">+ rev: 5</text>
+    <text x="64" y="526" font-size="12.5" class="coral">- status: doing</text>
+    <text x="64" y="547" font-size="12.5" class="green">+ status: done</text>
+    <text x="64" y="568" font-size="12.5" class="coral">- - [ ] c3 Add concurrent refresh test</text>
+    <text x="64" y="589" font-size="12.5" class="green">+ - [x] c3 Add concurrent refresh test</text>
+    <text x="64" y="610" font-size="12.5" class="green">+ - 2026-12-14 Added concurrent refresh test</text>
+
+    <!-- Bottom Right: flatboard check gate -->
+    <rect x="616" y="328" width="540" height="304" rx="8" fill="#faf9f5" stroke="#1c1b18" stroke-width="1.5"/>
+    <rect x="616" y="328" width="540" height="40" rx="8" fill="#f2f0e9"/>
+    <rect x="616" y="358" width="540" height="10" fill="#f2f0e9"/>
+    <line x1="616" y1="368" x2="1156" y2="368" stroke="#ddd9ce" stroke-width="1.2"/>
+    <text x="636" y="353" font-size="13.5" class="bold">flatboard check</text>
+    <text x="1136" y="353" font-size="12" text-anchor="end" class="bold coral">exit 1 on errors</text>
+
+    <text x="636" y="402" font-size="12.5" class="coral bold">error</text>
+    <text x="716" y="402" font-size="12.5" class="amber bold">done-resolved</text>
+    <text x="838" y="402" font-size="12.5">APP-12: item c3 is pending</text>
+
+    <text x="636" y="432" font-size="12.5" class="coral bold">error</text>
+    <text x="716" y="432" font-size="12.5" class="amber bold">held-markers</text>
+    <text x="838" y="432" font-size="12.5">src/auth/jwt.rs:42 APP-09 done</text>
+
+    <text x="636" y="462" font-size="12.5" class="amber bold">advisory</text>
+    <text x="716" y="462" font-size="12.5" class="teal bold">conflicts</text>
+    <text x="838" y="462" font-size="12.5">APP-12, APP-14 on src/auth/**</text>
+
+    <line x1="636" y1="486" x2="1136" y2="486" stroke="#ddd9ce" stroke-width="1.2"/>
+
+    <text x="636" y="514" font-size="12" class="sans bold muted">Single-pass validation across board &amp; repo</text>
+    <rect x="636" y="528" width="154" height="36" rx="5" fill="#f2f0e9" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="713" y="551" font-size="12.5" text-anchor="middle" class="green bold">schema: ok</text>
+
+    <rect x="804" y="528" width="154" height="36" rx="5" fill="#f2f0e9" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="881" y="551" font-size="12.5" text-anchor="middle" class="green bold">cycles: 0</text>
+
+    <rect x="972" y="528" width="164" height="36" rx="5" fill="#f2f0e9" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="1054" y="551" font-size="12.5" text-anchor="middle" class="green bold">coverage: 98/98</text>
+
+    <text x="636" y="596" font-size="12.5" class="sans muted">ConfinedDir blocks path escapes and symlinks out of the board root;</text>
+    <text x="636" y="616" font-size="12.5" class="sans muted">hardened git subprocesses disable hooks and external check roots.</text>
+    </g>
+  </svg>
+</main>

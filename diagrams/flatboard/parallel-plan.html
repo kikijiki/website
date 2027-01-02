@@ -1,0 +1,125 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+  <svg viewBox="0 0 1200 568" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dependency DAG, file ownership overlap detection, and conflict-free parallel batch planning">
+    <style>
+      text { font-family: 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1c1b18; }
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .muted { fill: #5c5952; }
+      .teal { fill: #1b6660; }
+      .amber { fill: #946218; }
+      .green { fill: #2f6b4f; }
+      .coral { fill: #ad3b2d; }
+      .bold { font-weight: 700; }
+    </style>
+    <defs>
+      <marker id="dag-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#5c5952" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Warm index-card paper background -->
+    <rect width="1200" height="568" fill="#faf9f5"/>
+
+    <!-- Header -->
+    <text x="44" y="54" font-size="26" class="sans bold">Conflict-free batching from depends_on and owns globs</text>
+    <text x="44" y="78" font-size="14" class="sans muted">flatboard ready finds unblocked work; flatboard plan picks a parallel wave whose file scopes do not collide.</text>
+    <line x1="44" y1="96" x2="1156" y2="96" stroke="#1c1b18" stroke-width="1.6"/>
+
+    <g transform="translate(0, -24)">
+
+    <!-- Left/Center DAG Canvas -->
+    <rect x="44" y="146" width="746" height="416" rx="8" fill="#f2f0e9" stroke="#ddd9ce" stroke-width="1.4"/>
+    <text x="66" y="176" font-size="12.5" class="bold muted" letter-spacing="1">TASK GRAPH (CYCLE-CHECKED)</text>
+
+    <!-- Edges from APP-09 to APP-12, APP-14, APP-15 -->
+    <path d="M238 342 L292 238" fill="none" stroke="#5c5952" stroke-width="1.6" marker-end="url(#dag-arr)"/>
+    <path d="M238 368 L292 368" fill="none" stroke="#5c5952" stroke-width="1.6" marker-end="url(#dag-arr)"/>
+    <path d="M238 394 L292 490" fill="none" stroke="#5c5952" stroke-width="1.6" marker-end="url(#dag-arr)"/>
+
+    <!-- Edge from APP-12 to APP-18 -->
+    <path d="M518 238 L568 238" fill="none" stroke="#5c5952" stroke-width="1.6" marker-end="url(#dag-arr)"/>
+
+    <!-- Overlap connector between APP-12 and APP-14 -->
+    <line x1="408" y1="282" x2="408" y2="324" stroke="#ad3b2d" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <rect x="342" y="292" width="132" height="22" rx="4" fill="#f9ecea" stroke="#ad3b2d" stroke-width="1.2"/>
+    <text x="408" y="307" font-size="11.5" text-anchor="middle" class="bold coral">owns overlap</text>
+
+    <!-- Node: APP-09 (done) -->
+    <rect x="66" y="324" width="172" height="88" rx="7" fill="#faf9f5" stroke="#2f6b4f" stroke-width="1.6"/>
+    <text x="82" y="350" font-size="14" class="bold">APP-09</text>
+    <text x="222" y="350" font-size="12" text-anchor="end" class="bold green">done</text>
+    <text x="82" y="374" font-size="13" class="sans">Schema migration</text>
+    <text x="82" y="396" font-size="11.5" class="muted">src/db/**</text>
+
+    <!-- Node: APP-12 (ready, selected) -->
+    <rect x="298" y="192" width="220" height="90" rx="7" fill="#faf9f5" stroke="#1b6660" stroke-width="2"/>
+    <text x="314" y="218" font-size="14" class="bold">APP-12</text>
+    <text x="502" y="218" font-size="12" text-anchor="end" class="bold teal">ready · pick</text>
+    <text x="314" y="242" font-size="13" class="sans">Login endpoint</text>
+    <text x="314" y="264" font-size="11.5" class="coral">owns: src/auth/**</text>
+
+    <!-- Node: APP-14 (ready, held due to overlap) -->
+    <rect x="298" y="324" width="220" height="90" rx="7" fill="#faf9f5" stroke="#ad3b2d" stroke-width="1.6"/>
+    <text x="314" y="350" font-size="14" class="bold">APP-14</text>
+    <text x="502" y="350" font-size="12" text-anchor="end" class="bold amber">ready · hold</text>
+    <text x="314" y="374" font-size="13" class="sans">JWT key rotation</text>
+    <text x="314" y="396" font-size="11.5" class="coral">owns: src/auth/jwt.rs</text>
+
+    <!-- Node: APP-15 (ready, selected) -->
+    <rect x="298" y="446" width="220" height="90" rx="7" fill="#faf9f5" stroke="#1b6660" stroke-width="2"/>
+    <text x="314" y="472" font-size="14" class="bold">APP-15</text>
+    <text x="502" y="472" font-size="12" text-anchor="end" class="bold teal">ready · pick</text>
+    <text x="314" y="496" font-size="13" class="sans">Settings panel</text>
+    <text x="314" y="518" font-size="11.5" class="muted">owns: src/ui/**</text>
+
+    <!-- Node: APP-18 (blocked) -->
+    <rect x="574" y="192" width="194" height="90" rx="7" fill="#faf9f5" stroke="#b9b4a6" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="590" y="218" font-size="14" class="bold muted">APP-18</text>
+    <text x="752" y="218" font-size="12" text-anchor="end" class="muted">blocked</text>
+    <text x="590" y="242" font-size="13" class="sans muted">Auth e2e suite</text>
+    <text x="590" y="264" font-size="11.5" class="muted">waits on APP-12</text>
+
+    <!-- Legend inside DAG panel -->
+    <rect x="574" y="446" width="194" height="90" rx="6" fill="#faf9f5" stroke="#ddd9ce" stroke-width="1.2"/>
+    <text x="590" y="470" font-size="11.5" class="bold muted">PRIORITY SIGNAL</text>
+    <text x="590" y="494" font-size="12" class="sans">APP-12 unblocks APP-18,</text>
+    <text x="590" y="513" font-size="12" class="sans">so it wins over APP-14.</text>
+
+    <!-- Right Panel: flatboard plan output -->
+    <rect x="814" y="146" width="342" height="416" rx="8" fill="#faf9f5" stroke="#1c1b18" stroke-width="1.5"/>
+    <rect x="814" y="146" width="342" height="42" rx="8" fill="#f2f0e9"/>
+    <rect x="814" y="178" width="342" height="10" fill="#f2f0e9"/>
+    <line x1="814" y1="188" x2="1156" y2="188" stroke="#ddd9ce" stroke-width="1.2"/>
+    <text x="836" y="173" font-size="14" class="bold">flatboard plan --max 2</text>
+    <text x="1136" y="173" font-size="12" text-anchor="end" class="bold green">exit 0</text>
+
+    <text x="836" y="218" font-size="12" class="sans bold muted">Ready queue (all deps terminal)</text>
+    <text x="836" y="242" font-size="13.5" class="bold">APP-12, APP-14, APP-15</text>
+
+    <text x="836" y="282" font-size="12" class="sans bold teal">Selected parallel wave (2)</text>
+    <rect x="836" y="294" width="298" height="92" rx="6" fill="#eaf3f2" stroke="#1b6660" stroke-width="1.4"/>
+    <text x="852" y="322" font-size="13.5" class="bold teal">APP-12</text>
+    <text x="926" y="322" font-size="13">src/auth/**</text>
+    <text x="1120" y="322" font-size="11.5" text-anchor="end" class="muted">+1 unblk</text>
+    <line x1="852" y1="338" x2="1118" y2="338" stroke="#c3dedb" stroke-width="1"/>
+    <text x="852" y="366" font-size="13.5" class="bold teal">APP-15</text>
+    <text x="926" y="366" font-size="13">src/ui/**</text>
+    <text x="1120" y="366" font-size="11.5" text-anchor="end" class="muted">disjoint</text>
+
+    <text x="836" y="424" font-size="12" class="sans bold muted">Held for next wave</text>
+    <rect x="836" y="436" width="298" height="98" rx="6" fill="#f2f0e9" stroke="#ddd9ce" stroke-width="1.2"/>
+    <text x="852" y="466" font-size="13" class="bold coral">APP-14</text>
+    <text x="926" y="466" font-size="12.5" class="sans muted">overlaps APP-12</text>
+    <text x="852" y="486" font-size="11.5" class="muted">src/auth/jwt.rs ⊂ src/auth/**</text>
+    <line x1="852" y1="500" x2="1118" y2="500" stroke="#ddd9ce" stroke-width="1"/>
+    <text x="852" y="522" font-size="13" class="bold muted">APP-18</text>
+    <text x="926" y="522" font-size="12.5" class="sans muted">blocked by APP-12</text>
+    </g>
+  </svg>
+</main>

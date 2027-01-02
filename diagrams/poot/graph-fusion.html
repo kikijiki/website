@@ -1,0 +1,149 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #d { width: 1200px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<main id="d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="828" viewBox="0 0 1200 828" role="img" aria-label="Graph IR and kernel fusion: SwiGLU block before and after planning passes">
+  <title>Graph IR and kernel fusion</title>
+  <desc>Graph IR and kernel fusion: SwiGLU block before and after planning passes</desc>
+  <style>
+    text { font-family: "DejaVu Sans Mono", monospace; fill: #111111; }
+    .bg { fill: #241c2b; }
+    .box { stroke: #111111; stroke-width: 3; filter: drop-shadow(5px 5px 0 #0b080f); }
+    .region { fill: #1c1522; stroke: #483a56; stroke-width: 2; stroke-dasharray: 6 6; }
+    .div { stroke: #483a56; stroke-width: 2; stroke-dasharray: 6 6; }
+    .neutral { fill: #ffffff; }
+    .core { fill: #9be7ff; }
+    .waste { fill: #ffb3c7; }
+    .link { stroke: #e6dce0; stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+    .head { fill: #e6dce0; }
+    .title { font-size: 24px; font-weight: 700; fill: #f3eaf0; }
+    .sub { font-size: 14px; fill: #cdbfcb; }
+    .label { font-size: 15px; font-weight: 700; fill: #f3eaf0; }
+    .note { font-size: 12px; fill: #cdbfcb; }
+    .h { font-size: 14.5px; font-weight: 700; text-anchor: middle; }
+    .d { font-size: 12px; fill: #222222; text-anchor: middle; }
+    .tag { font-size: 12px; font-weight: 700; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 11 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" orient="auto">
+      <path d="M0 0 L11 5 L0 10 Z" class="head"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="828"/>
+  <text class="title" x="40" y="50">Graph IR and kernel fusion</text>
+  <text class="sub" x="40" y="78">SwiGLU block before and after planning passes</text>
+
+  <!-- Region frames (Left: x=40..530 center 285; Bridge: 530..670; Right: x=670..1160 center 915) -->
+  <rect class="region" x="40" y="104" width="490" height="556" rx="12"/>
+  <rect class="region" x="670" y="104" width="490" height="556" rx="12"/>
+
+  <text class="label" x="62" y="136">Unfused Graph IR</text>
+  <rect class="box waste" x="334" y="116" width="174" height="30" rx="8"/>
+  <text class="tag" x="421" y="135">11 eqns | 11 writes</text>
+
+  <text class="label" x="692" y="136">Planned fused program</text>
+  <rect class="box core" x="954" y="116" width="184" height="30" rx="8"/>
+  <text class="tag" x="1046" y="135">4 kernels | Q4_K</text>
+
+  <text class="note" x="285" y="168" text-anchor="middle">x: Device [1, 4096] (input)</text>
+  <text class="note" x="915" y="168" text-anchor="middle">x: Device [1, 4096] (arena slot)</text>
+
+  <!-- Connectors -->
+  <g class="link">
+    <!-- Left DAG -->
+    <path d="M285 176 V198" marker-end="url(#arrow)"/>
+    <path d="M285 266 V288"/>
+    <path d="M168 288 H402"/>
+    <path d="M168 288 V308" marker-end="url(#arrow)"/>
+    <path d="M402 288 V308" marker-end="url(#arrow)"/>
+    <path d="M168 378 V400 H245 V420" marker-end="url(#arrow)"/>
+    <path d="M402 378 V400 H325 V420" marker-end="url(#arrow)"/>
+    <path d="M285 488 V512" marker-end="url(#arrow)"/>
+
+    <!-- Center bridge -->
+    <path d="M530 382 H554"/>
+    <path d="M642 382 H660" marker-end="url(#arrow)"/>
+
+    <!-- Right DAG -->
+    <path d="M915 176 V198" marker-end="url(#arrow)"/>
+    <path d="M915 266 V290" marker-end="url(#arrow)"/>
+    <path d="M915 358 V382" marker-end="url(#arrow)"/>
+    <path d="M915 476 V504" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Left boxes: unfused multi-equation chains highlighted as eliminated overhead (#ffb3c7) -->
+  <rect class="box waste" x="62" y="208" width="446" height="58" rx="10"/>
+  <text class="h" x="285" y="232">x^2 -&gt; Reduce(Mean) -&gt; Rsqrt -&gt; Mul(w_norm)</text>
+  <text class="d" x="285" y="253">4 primitive eqns | 4 intermediate buffer writes</text>
+
+  <rect class="box waste" x="62" y="318" width="212" height="60" rx="10"/>
+  <text class="h" x="168" y="343">Dequant + MatMul</text>
+  <text class="d" x="168" y="364">w_gate (Q4_K) -&gt; g</text>
+
+  <rect class="box waste" x="296" y="318" width="212" height="60" rx="10"/>
+  <text class="h" x="402" y="343">Dequant + MatMul</text>
+  <text class="d" x="402" y="364">w_up (Q4_K) -&gt; u</text>
+
+  <rect class="box waste" x="62" y="430" width="446" height="58" rx="10"/>
+  <text class="h" x="285" y="454">Neg + Exp + Recip -&gt; Mul(g) -&gt; Mul(u)</text>
+  <text class="d" x="285" y="475">3 pointwise eqns -&gt; ff [1, 14336]</text>
+
+  <rect class="box waste" x="62" y="522" width="446" height="58" rx="10"/>
+  <text class="h" x="285" y="546">Dequant + MatMul(w_down) -&gt; Add(x)</text>
+  <text class="d" x="285" y="567">2 eqns: down projection + separate residual add</text>
+
+  <text class="note" x="62" y="616">poot-eval evaluates this primitive graph tensor by</text>
+  <text class="note" x="62" y="636">tensor as the reference CPU oracle.</text>
+
+  <!-- Center compile() badge -->
+  <rect class="box core" x="554" y="350" width="88" height="64" rx="10"/>
+  <text class="h" x="598" y="378">compile()</text>
+  <text class="d" x="598" y="398">passes</text>
+
+  <!-- Right boxes: planned fused kernels (#9be7ff) -->
+  <rect class="box core" x="692" y="208" width="446" height="58" rx="10"/>
+  <text class="h" x="915" y="232">1. FusedRow (RMSNorm)</text>
+  <text class="d" x="915" y="253">shared-memory reduction + scale epilogue -&gt; h</text>
+
+  <rect class="box core" x="692" y="300" width="446" height="58" rx="10"/>
+  <text class="h" x="915" y="325">2. QuantizeActivationQ8_1</text>
+  <text class="d" x="915" y="345">inserted once per source ValueId -&gt; q8 (Q8_1)</text>
+
+  <rect class="box core" x="692" y="392" width="446" height="84" rx="10"/>
+  <text class="h" x="915" y="418">3. SiblingContraction (Combined Q8_1 x Q4_K)</text>
+  <text class="d" x="915" y="440">co-located w_gate + w_up GEMV sharing q8 dp4a loads</text>
+  <text class="d" x="915" y="460">SwiGLU epilogue in registers: silu(gate) * up -&gt; ff</text>
+
+  <rect class="box core" x="692" y="514" width="446" height="66" rx="10"/>
+  <text class="h" x="915" y="541">4. ContractionEpilogue (Packed Q4_K + Add)</text>
+  <text class="d" x="915" y="562">w_down decode GEMV + residual Add(x) -&gt; x_out</text>
+
+  <text class="note" x="692" y="616">Weights stay packed as Q4_K; gate and up accumulators</text>
+  <text class="note" x="692" y="636">combine in registers before writing ff.</text>
+
+  <!-- Bottom strip: Four typed Storage kinds (neutral #ffffff) -->
+  <line class="div" x1="40" y1="684" x2="1160" y2="684"/>
+  <text class="label" x="40" y="714">Value storage kinds in Graph IR</text>
+
+  <rect class="box neutral" x="40" y="732" width="256" height="64" rx="10"/>
+  <text class="h" x="168" y="759">Storage::Const</text>
+  <text class="d" x="168" y="780">mmap-backed model weights</text>
+
+  <rect class="box neutral" x="328" y="732" width="256" height="64" rx="10"/>
+  <text class="h" x="456" y="759">Storage::Slot</text>
+  <text class="d" x="456" y="780">per-step Token, Pos, WriteMap</text>
+
+  <rect class="box neutral" x="616" y="732" width="256" height="64" rx="10"/>
+  <text class="h" x="744" y="759">Storage::State</text>
+  <text class="d" x="744" y="780">paged KV cache &amp; state pools</text>
+
+  <rect class="box neutral" x="904" y="732" width="256" height="64" rx="10"/>
+  <text class="h" x="1032" y="759">Storage::Device</text>
+  <text class="d" x="1032" y="780">arena-allocated activations</text>
+</svg>
+</main>

@@ -1,4 +1,34 @@
 {
+  "chilldesk/desk-run": {
+    "sha256": "3f6ee4e046bb9127068c789c8be629d680c0ded6d36fb01133fd4bc6930cd430",
+    "width": 2880,
+    "height": 1800
+  },
+  "chilldesk/desk": {
+    "sha256": "865d8df666c552cfed52c07a4075f3643d856193348ebdfd9fb7e9edbeac1183",
+    "width": 2880,
+    "height": 1800
+  },
+  "chilldesk/fleet": {
+    "sha256": "823fac84bff00c76511282dac6d1a85282f3e903494e345559cbacba0601c36e",
+    "width": 2880,
+    "height": 1800
+  },
+  "chilldesk/spend": {
+    "sha256": "6c13a774c025f37e5b8a2e12d29e5668ef2c8d940410f8521659f53acc800236",
+    "width": 2880,
+    "height": 1800
+  },
+  "chilldesk/task-definition": {
+    "sha256": "28c2bb8fd73ab864a05dfae132a9c2275e622dd9dc42cb3eeb62d069ad81d9d1",
+    "width": 2880,
+    "height": 1800
+  },
+  "chilldesk/task-review": {
+    "sha256": "27b129b7d328a658b54f7a4a8136b5724f0c5c78fa451cf3ce845d1d11618f7e",
+    "width": 2880,
+    "height": 1800
+  },
   "combeanie/img/perception/catalogue": {
     "sha256": "b5abd617500ba37c7c15029488ff11d43c200cc48e505c9b1a80e8e70fbba5dc",
     "width": 960,
@@ -24,6 +54,21 @@
     "width": 1280,
     "height": 720
   },
+  "flatboard/agent-workflow": {
+    "sha256": "a0d4fd556aa08e5d28a0ec39897a547d0f5d5ef21b1d8ede8349e24a3fea54a7",
+    "width": 2400,
+    "height": 1272
+  },
+  "flatboard/cards-in-git": {
+    "sha256": "c2c598a8411275cb88e73d2721c213db49f54c9ae8eee14bd4947b06a8657d01",
+    "width": 2400,
+    "height": 1128
+  },
+  "flatboard/parallel-plan": {
+    "sha256": "c36c8834425366a591f7c4b1843671701b2799d1fe7fc5e06d5a9f77b539d24d",
+    "width": 2400,
+    "height": 1136
+  },
   "jevmon/detail": {
     "sha256": "5edfe7c89082972ac199eb5a03d93dddc8e386d5941cd5f02a363fda53f8ebf0",
     "width": 2200,
@@ -34,50 +79,55 @@
     "width": 1300,
     "height": 660
   },
-  "mfw/desk-run": {
-    "sha256": "3f6ee4e046bb9127068c789c8be629d680c0ded6d36fb01133fd4bc6930cd430",
+  "mente/brain-2d": {
+    "sha256": "5e65582369ba88133754c17a767fd94fd679112fef9c3dc6424ab333a1e0581c",
     "width": 2880,
     "height": 1800
   },
-  "mfw/desk": {
-    "sha256": "865d8df666c552cfed52c07a4075f3643d856193348ebdfd9fb7e9edbeac1183",
+  "mente/brain-3d": {
+    "sha256": "e090a36f40f6099e92af162a7a203ad8799b73c362f06c41279af34ac811e34a",
     "width": 2880,
     "height": 1800
   },
-  "mfw/fleet": {
-    "sha256": "823fac84bff00c76511282dac6d1a85282f3e903494e345559cbacba0601c36e",
+  "mente/ea3-dvs": {
+    "sha256": "15af713b7cacc02e77a861c2c91bdf2eb5c74a6fac2079ff102e65926724daa5",
     "width": 2880,
     "height": 1800
   },
-  "mfw/spend": {
-    "sha256": "6c13a774c025f37e5b8a2e12d29e5668ef2c8d940410f8521659f53acc800236",
+  "mente/ep1-thruster": {
+    "sha256": "6cfbf9835ebc1b2a49f8f2b69152b9251e01c4a3aa6bd09bc2bc8481f9db34c0",
     "width": 2880,
     "height": 1800
   },
-  "mfw/task-definition": {
-    "sha256": "28c2bb8fd73ab864a05dfae132a9c2275e622dd9dc42cb3eeb62d069ad81d9d1",
+  "mente/ep2-monopod": {
+    "sha256": "7c4ed66833a593535678a961e6ec47ab07e6664dd3273a2034ea2054516e16dd",
     "width": 2880,
     "height": 1800
   },
-  "mfw/task-review": {
-    "sha256": "27b129b7d328a658b54f7a4a8136b5724f0c5c78fa451cf3ce845d1d11618f7e",
+  "mente/ep3-survival": {
+    "sha256": "5f48ef5d357e94642f61c001bd95177205e33ca67075f3824ca71e31431b4d6e",
+    "width": 2880,
+    "height": 1800
+  },
+  "mente/experiments": {
+    "sha256": "4d4ed58a16e65a013892fbe2f2f9286f035e1c97d07958071100ecfe50bdb6ae",
     "width": 2880,
     "height": 1800
   },
   "ntfs-reader/mft-record-anatomy": {
-    "sha256": "e0c1542d11942e11aaf70de506490bfc346a1ebc677d1b5b3b13ed39646890cc",
+    "sha256": "e63a40807982351d48c3b3b5b30c58790237e36ac624760d9d8e9c020d617a8b",
     "width": 2400,
-    "height": 1550
+    "height": 1514
   },
   "ntfs-reader/read-pipeline": {
-    "sha256": "95ef99ead6e584c77613b99771e2c40cb12dd5de134b067e331741df89020955",
+    "sha256": "aebd996887550114a9ae54a72b3b5e6d20331c92e601e9a9f21f7f66dd1ea3dc",
     "width": 2400,
-    "height": 1430
+    "height": 1394
   },
   "ntfs-reader/usn-journal-flow": {
-    "sha256": "29c9ae0149dd1aaa29d1d6084e9d55c0fca28f672d85125605c79fd64141fd70",
+    "sha256": "20f631fd81bc59f9794bdcbb37ebf5fcf73b802432be0192b4a19f2ab804567b",
     "width": 2400,
-    "height": 1440
+    "height": 1404
   },
   "obsidian/habit-tracker": {
     "sha256": "be7dcfce09267a831fbd073ace673aa45ff41fe3dcd48d93a3660d11be8b0dd3",
@@ -89,55 +139,85 @@
     "width": 1118,
     "height": 1449
   },
-  "orgonzola/attention": {
-    "sha256": "6214cab3ed68568155e42e40d83e7d8a02740e53f92bf2c9c96f9e99f6a7358d",
-    "width": 1544,
-    "height": 2064
+  "orgonzola/health": {
+    "sha256": "a6845b95b5098e1366fe8986e9cc636e0263bdc206243421b4018160453c6a96",
+    "width": 1440,
+    "height": 900
   },
-  "orgonzola/code-hotspots": {
-    "sha256": "b3c960caf94dd9a438874717f5becbe86895b97416631756a8fd1289fc198f91",
-    "width": 1544,
-    "height": 2064
+  "orgonzola/people": {
+    "sha256": "184f88097e0789710291a2ca5b52b2055885c71222a67983738f62968d976a56",
+    "width": 1440,
+    "height": 900
   },
-  "orgonzola/dashboard": {
-    "sha256": "30468cad2338a5b3a91273bfe420f85e536ebbfc8798346b977660f29e8529dd",
-    "width": 1544,
-    "height": 2064
+  "orgonzola/releases": {
+    "sha256": "42f095e05146832b6816274cb1abe380e555efe441ea2ff62e321a7901ffe688",
+    "width": 1440,
+    "height": 900
   },
-  "orgonzola/standup": {
-    "sha256": "8a5b8ed3037bf7d1c0385ba2045c2abeb733e39d32e71a3ebe0f8991b53565a2",
-    "width": 1544,
-    "height": 2064
+  "orgonzola/sprints": {
+    "sha256": "01b80fdc626b15e15afb732dcd064fb668fc3652b4b33d9fb0c7c0c5b864bf37",
+    "width": 1440,
+    "height": 900
+  },
+  "orgonzola/today": {
+    "sha256": "51cb472fc4126d05ae10f708b8721924494a9d7317490a1370dcaf69020afbf1",
+    "width": 1440,
+    "height": 900
+  },
+  "poot/agent-harness": {
+    "sha256": "2d0bafa7fd8841ea8c427fad5c07fe9a61de873a48b610e1ae4fbb7db77a866a",
+    "width": 2400,
+    "height": 1580
   },
   "poot/agent-workbench": {
-    "sha256": "d4cb7f0b6e7c71613edd2fd1ea6ca38e619cf01187e78c960c9eda13429177f8",
-    "width": 1440,
-    "height": 900
+    "sha256": "6a853265707d2b9ee1b9e49df7715203d923665cdfba42bafe1cecbf03240e37",
+    "width": 2880,
+    "height": 1800
   },
   "poot/capture-replay": {
-    "sha256": "55e3e22d9395835fc420b808c0de136a6144fc9a72cae6421e03383ae878f4e3",
+    "sha256": "e9d8c7991c829970e4ea4ee30e4ec614b9fce06c0a3312e9b028f989a3ff5f1d",
     "width": 2400,
-    "height": 1270
+    "height": 1300
   },
   "poot/chat-overview": {
-    "sha256": "5f0f33faeccfcd3f8adb9be1e0c7d93d02c9ea6af578ffc0906d3a344042acff",
-    "width": 1440,
-    "height": 900
+    "sha256": "826c42834688e6fa2224c13d249914c2cd79b03267b48f98618757e7092ed906",
+    "width": 2880,
+    "height": 1800
   },
   "poot/compilation-pipeline": {
-    "sha256": "7a81a39e1edcf1c54d17428fb8527898744a4f4a9b901fa3c32e303a209983c4",
+    "sha256": "072220833e87164594111d3870ed6f6559ab5c40119be4d12e74eca8d7610ad0",
     "width": 2400,
-    "height": 2350
+    "height": 2184
   },
-  "poot/model-tracing": {
-    "sha256": "11bc82be503f0d6bad66167a36b843ab2379d5320b42daacc8f7093f1e1b4e41",
+  "poot/graph-fusion": {
+    "sha256": "10bd384ae8d3a79b15ff8d677f9c8c9d448b3bb9ea1d73ef66b4ab8d81f40ba8",
     "width": 2400,
-    "height": 1470
+    "height": 1656
   },
-  "poot/rust-kernels": {
-    "sha256": "25508d897d0b24b12c24d1bbc6ede80d23df564b87c2c1aaf2b738916a8b1d11",
+  "poot/multi-gpu-parallelism": {
+    "sha256": "08f4fbcba5d57878aff1059cc0ea1e1d6b7a90ccfcad2c3af67d558a113ea323",
     "width": 2400,
-    "height": 1374
+    "height": 1600
+  },
+  "rekkya/listen-voice-focus": {
+    "sha256": "00435f1a8e5d5da133676561a9c23df432acb361fd11fcd17ba95f1ef21dfec0",
+    "width": 1080,
+    "height": 2424
+  },
+  "rekkya/listen": {
+    "sha256": "9fc370b89b0029c07d6b5af3ac3ac820f422065e87c29bcac9ce88b5f7f051fe",
+    "width": 1080,
+    "height": 2424
+  },
+  "rekkya/live-text": {
+    "sha256": "a5802c156ff460816f353399f7719d116997c5268281ba23863aa1d20546261b",
+    "width": 1080,
+    "height": 2424
+  },
+  "rekkya/settings": {
+    "sha256": "c1176ccc6d161b57b50464497eae56b8e510572149e93a56979d0aa3f75f6919",
+    "width": 1080,
+    "height": 2424
   },
   "vuldir/architecture-layers": {
     "sha256": "8bdc37da86b9e98cba8d570984149610e4e0b13d1484de83987d07fb73720de4",
